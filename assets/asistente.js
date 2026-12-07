@@ -22,7 +22,7 @@
     cuota: () => ({ t: "Movés el monto y el plazo en la calculadora de arriba y ves tu cuota mensual al instante. ¿Te llevo?", accion: "calc", q: ["Requisitos", "¿Cuánto tarda?"] }),
     tasa: () => ({ t: cc.mostrarTasa ? `La tasa anual es de ${cc.tasaAnual}%. La cuota final depende del análisis y de tu capacidad de pago.` : "La tasa depende de tu perfil. Escribinos por WhatsApp y te damos tu tasa y tu cuota exacta.", wa: "Hola, quiero saber la tasa de CrédiCash.", q: ["¿Cuánto pagaría?"] }),
     tiempo: () => ({ t: `El trámite es 100% digital: nos escribís, firmás desde el celular y recibís el dinero en ${cc.desembolso}.`, q: ["Requisitos", "¿Califico para CrédiCash?"] }),
-    asociado: () => ({ t: "No necesitás ser asociado. CrédiCash no requiere afiliación a la cooperativa.", q: ["Requisitos"] }),
+    asociado: () => ({ t: "No tenés que afiliarte. CrédiCash no requiere afiliación ni aporte de capital.", q: ["Requisitos"] }),
     abonos: () => ({ t: "Podés hacer abonos o cancelar el crédito antes, sin penalidad.", q: ["¿Cuánto pagaría?"] }),
     salud: () => { const p = plan("cuidarte-mas"); return { t: `${p.nombre}: ${p.resumen} Se paga por rebajo de planilla; ${precio(p)}.`, ir: "#cuidarte-mas", q: ["Plan funerario", "Seguros INS"], wa: "Hola, quiero información de " + p.nombre + "." }; },
     funerario: () => { const p = plan("funerario"); return { t: `${p.nombre}: ${p.resumen} Se paga por rebajo de planilla; ${precio(p)}.`, ir: "#funerario", q: ["Planes de salud", "Seguros INS"], wa: "Hola, quiero información del " + p.nombre + "." }; },

@@ -1,3 +1,19 @@
+# Buscadores y asistentes de IA: acceso completo al sitio público
 User-agent: *
 Allow: /
+
+# Asistentes de IA (permitidos de forma explícita)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://coopesangabriel.com/sitemap.xml

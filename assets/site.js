@@ -256,8 +256,10 @@
     const n = +(box.dataset.faq || 99);
     box.innerHTML = C.faq.slice(0, n).map(f => `<details><summary>${f.p}</summary><p>${f.r}</p></details>`).join("");
     // Datos estructurados para Google
+    if (document.querySelector('script[data-ld="faq"]')) return;
     const ld = document.createElement("script");
     ld.type = "application/ld+json";
+    ld.dataset.ld = "faq";
     ld.textContent = JSON.stringify({
       "@context": "https://schema.org", "@type": "FAQPage",
       mainEntity: C.faq.map(f => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } }))
@@ -276,7 +278,7 @@
     box.innerHTML = [
       row("wa", "WhatsApp", k.whatsappVisible, waLink("Hola, quiero información.")),
       row("phone", "Teléfono", k.telefono, k.telefono ? "tel:+506" + k.telefono.replace(/\D/g, "") : ""),
-      row("phone", "Móvil", k.movil, k.movil ? "tel:+506" + k.movil.replace(/\D/g, "") : ""),
+      k.movil ? row("phone", "Móvil", k.movil, "tel:+506" + k.movil.replace(/\D/g, "")) : "",
       row("mail", "Correo", k.correo, k.correo ? "mailto:" + k.correo : ""),
       row("clock", "Horario", k.horario),
       row("pin", "Oficina", k.direccion ? k.direccion + " · Abrir en Waze" : "", k.mapaUrl)

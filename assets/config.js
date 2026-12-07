@@ -12,11 +12,11 @@ window.CSG = {
   logo: "assets/logo-csg.png",
 
   contacto: {
-    whatsapp: "50670343412",          // PENDIENTE: confirmar el número oficial (hoy hay dos: 7034-3412 y 8686-9905)
-    whatsappVisible: "7034-3412",     // PENDIENTE
+    whatsapp: "50661565903",          // WhatsApp oficial (confirmado 4 dic 2026)
+    whatsappVisible: "6156-5903",
     telefono: "4001-2656",                 // Fijo, del sitio actual
     correo: "clienteselecto@coopesangabriel.com",
-    movil: "6156-5903",                     // Móvil, del sitio actual
+    movil: "",                              // Vacío: el móvil oficial es el mismo WhatsApp
     direccion: "Zapote, San José: 150 m oeste del Registro Nacional, Centro Comercial Plaza del Castillo, 2.º piso, local 30",
     horario: "Lunes a viernes, 8:00 a.m. a 5:00 p.m.",
     mapaUrl: "https://waze.com/ul/hd1u0rmgt2"           // Waze, del sitio actual
@@ -95,7 +95,7 @@ window.CSG = {
 
   faq: [                    // PENDIENTE: validar respuestas con la cooperativa
     { p: "¿Qué instituciones califican para CrédiCash?", r: "CrédiCash es para funcionarios públicos con pago por rebajo de planilla. Escribinos y te confirmamos si tu institución tiene convenio." },
-    { p: "¿Necesito ser asociado?", r: "No. CrédiCash no requiere afiliación a la cooperativa." },
+    { p: "¿Tengo que afiliarme a la Coope?", r: "No. CrédiCash no requiere afiliación ni aporte de capital." },
     { p: "¿Necesito fiador o prima?", r: "No. CrédiCash es sin fiador y sin prima." },
     { p: "¿Puedo cancelar el crédito antes?", r: "Sí. No cobramos penalización por pago anticipado." },
     { p: "¿Cuánto dura el trámite?", r: "El trámite es 100% digital y el desembolso se realiza en menos de 48 horas una vez aprobado." }
