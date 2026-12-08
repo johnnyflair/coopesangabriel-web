@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nosotros: cooperativa desde 1997 | Coope San Gabriel</title>
-<meta name="description" content="Coope San Gabriel R.L. es una cooperativa de servicios múltiples fundada en 1997 y afiliada a FECOSER. Conocé su Consejo de Administración, Comité de Vigilancia y Comité de Educación y Bienestar Social 2026-2028.">
+<meta name="description" content="Coope San Gabriel R.L. es una cooperativa de servicios múltiples fundada en 1997 y afiliada a FECOSER, la Federación de Asociaciones Cooperativas de Servicios. Conocé su Consejo de Administración, Comité de Vigilancia y Comité de Educación y Bienestar Social 2026-2028.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://coopesangabriel.com/nosotros">
 <meta property="og:type" content="website">
@@ -32,13 +32,24 @@
 .ns-card div{padding:16px 18px}
 .ns-card h3{margin:0 0 4px}
 .ns-card p{margin:0}
-.ns-fecoser{display:flex;align-items:center;gap:16px}
-.ns-fecoser img{width:96px;height:auto}
+.ns-fed{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:center;background:var(--brand-soft,#E8F5EC);border-radius:20px;padding:36px}
+.ns-fed__logo{background:var(--brand-dark);border-radius:16px;padding:28px 24px;text-align:center;color:#E8F5EC;font-size:.9rem}
+.ns-fed__logo img{width:140px;height:auto;display:block;margin:0 auto 14px}
+.ns-fed h2{margin:4px 0 12px}
+.ns-fed p{color:var(--ink-2)}
+.ns-kicker{color:var(--brand-dark)!important;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin:0}
+.ns-fed__list{list-style:none;padding:0;margin:14px 0 0}
+.ns-fed__list li{display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:500}
+.ns-fed__list svg{color:var(--brand);flex:none}
+.ns-card{border-top:4px solid var(--brand)}
+.ns-card:nth-child(2){border-top-color:#F36F21}
+.ns-card:nth-child(3){border-top-color:#F3AB00}
+@media (max-width:860px){.ns-fed{grid-template-columns:1fr;padding:24px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://coopesangabriel.com/"},{"@type":"ListItem","position":2,"name":"Nosotros","item":"https://coopesangabriel.com/nosotros"}]},
-{"@type":"AboutPage","url":"https://coopesangabriel.com/nosotros","name":"Nosotros · Coope San Gabriel","about":{"@type":"FinancialService","@id":"https://coopesangabriel.com/#org","name":"Coope San Gabriel R.L.","foundingDate":"1997","memberOf":{"@type":"Organization","name":"FECOSER"}}}
+{"@type":"AboutPage","url":"https://coopesangabriel.com/nosotros","name":"Nosotros · Coope San Gabriel","about":{"@type":"FinancialService","@id":"https://coopesangabriel.com/#org","name":"Coope San Gabriel R.L.","foundingDate":"1997","memberOf":{"@type":"Organization","name":"FECOSER R.L.","alternateName":"Federación de Asociaciones Cooperativas de Servicios R.L.","url":"https://www.infocoop.go.cr/node/1162"}}}
 ]}
 </script>
 </head>
@@ -90,12 +101,21 @@
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="container ns-fecoser">
-      <img src="/assets/nosotros/fecoser.png" alt="Logo de FECOSER" loading="lazy">
-      <div>
-        <h2 style="margin:0">Afiliada a FECOSER</h2>
-        <p class="muted" style="margin:6px 0 0">Coope San Gabriel R.L. es parte de FECOSER.</p>
+  <section class="section section--tight" id="fecoser">
+    <div class="container">
+      <div class="ns-fed">
+        <div class="ns-fed__logo"><img src="/assets/nosotros/fecoser.png" alt="Logo de FECOSER R.L." loading="lazy"><span>Federación de Asociaciones Cooperativas de Servicios R.L.</span></div>
+        <div>
+          <p class="ns-kicker">Integración cooperativa</p>
+          <h2>Somos parte de FECOSER</h2>
+          <p>FECOSER R.L. es la Federación de Asociaciones Cooperativas de Servicios de Costa Rica. Es un organismo de segundo grado: en vez de personas, sus miembros son cooperativas, que se unen para representarse y defender sus intereses comunes.</p>
+          <p>Agrupa cooperativas de servicios muy distintos, desde atención telefónica y alimentación hasta cooperativas de servicios múltiples como Coope San Gabriel.</p>
+          <ul class="ns-fed__list">
+            <li><span data-icon="check" data-icon-class="icon--sm"></span> Representación ante las instituciones del sector cooperativo</li>
+            <li><span data-icon="check" data-icon-class="icon--sm"></span> Trabajo conjunto con otras cooperativas de servicios</li>
+            <li><span data-icon="check" data-icon-class="icon--sm"></span> Los mismos principios: gestión democrática y servicio a sus miembros</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
