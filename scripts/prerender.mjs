@@ -19,7 +19,7 @@ const SITE = "https://www.coopesangabriel.com/";
 
 const COPY = ["assets", "robots.txt", "sitemap.xml", "llms.txt", "serve.json",
   "contacto.html", "proteccion.html"];
-const PRERENDER = ["index.html", "credicash.html", "nosotros.html"];
+const PRERENDER = ["index.html", "credicash.html", "nosotros.html", "requisitos.html", "rebajo-de-planilla.html"];
 
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
