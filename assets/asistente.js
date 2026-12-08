@@ -28,7 +28,7 @@
     funerario: () => { const p = plan("funerario"); return { t: `${p.nombre}: ${p.cubre} Se paga por rebajo de planilla, ${precio(p)}.`, ir: "#funerario", q: ["Planes de salud", "Seguros"], wa: "Hola, quiero información de los planes funerarios." }; },
     asistencia: () => { const p = plan("asistencia"); return { t: `${p.nombre}: ${p.resumen} Incluye ${p.cubre.toLowerCase()}. Se paga por rebajo de planilla; ${precio(p)}.`, ir: "#asistencia", q: ["Plan funerario", "Seguros"], wa: "Hola, quiero información de Asistencias." }; },
     seguros: () => { const p = plan("seguros-colectivos"); return { t: `${p.nombre}: ${p.cubre}`, ir: "#seguros-colectivos", q: ["Plan funerario", "Asistencias"], wa: "Hola, quiero información de los seguros." }; },
-    tiendita: () => ({ t: "Con CrédiTienda comprás a cuotas en la Tiendita CSG, con rebajo de planilla.", link: { href: C.enlaces.tiendita, txt: "Ir a la Tiendita" }, q: ["Planes de salud"] }),
+    tiendita: () => ({ t: "En nuestra CrédiTienda comprás a crédito tecnología, pantallas, consolas y artículos para el hogar, con rebajo de planilla.", link: { href: C.enlaces.tiendita, txt: "Ir a CrédiTienda" }, q: ["Planes de salud"] }),
     estado: () => ({ t: "Podés consultar tu estado de cuenta en línea.", link: { href: C.enlaces.estadoCuenta, txt: "Ver mi estado de cuenta" } }),
     contacto: () => {
       const l = [`WhatsApp: ${k.whatsappVisible}`];

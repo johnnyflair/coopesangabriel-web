@@ -1,6 +1,6 @@
 # Coope San Gabriel R.L.
 
-> Cooperativa costarricense de servicios múltiples, fundada en 1997 y afiliada a FECOSER. Ofrece CrédiCash, crédito por rebajo de planilla para funcionarios públicos, además de planes de protección (Planes funerarios 9 + 2 desde ₡6.000 al mes, Cuidarte Más, Seguros y Asistencias) y CrédiTienda para comprar a cuotas en la Tiendita CSG.
+> Cooperativa costarricense de servicios múltiples, fundada en 1997 y afiliada a FECOSER. Ofrece CrédiCash, crédito por rebajo de planilla para funcionarios públicos, además de planes de protección (Planes funerarios 9 + 2 desde ₡6.000 al mes, Cuidarte Más, Seguros y Asistencias) y CrédiTienda, su tienda para comprar a crédito.
 
 ## CrédiCash
 - Crédito de hasta ₡690.000 para funcionarios públicos y pensionados (Seguridad Pública: hasta ₡350.000).
@@ -10,8 +10,8 @@
 - Sujeto a análisis y aprobación de crédito.
 
 ## CrédiTienda
-- Crédito para comprar a cuotas en la Tiendita CSG (https://tienditacsg.com), con rebajo de planilla.
-- La Tiendita ofrece tecnología, audio y video, gaming y artículos para el hogar.
+- Tienda en línea de la cooperativa para comprar a crédito con rebajo de planilla (https://tienditacsg.com).
+- CrédiTienda ofrece tecnología, audio y video, gaming y artículos para el hogar.
 
 ## Contacto
 - WhatsApp oficial: +506 6156-5903 (https://wa.me/50661565903)

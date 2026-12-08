@@ -76,7 +76,7 @@
   const links = [
     ["#credicash", "CrédiCash"],
     ["#proteccion", "Protección"],
-    ["#tiendita", "Tiendita"],
+    ["#creditienda", "CrédiTienda"],
     ["/nosotros", "Nosotros"],
     ["#contacto", "Contacto"]
   ];
@@ -124,7 +124,7 @@
           <div><h3>Servicios</h3><ul>
             <li><a href="/credicash">CrédiCash</a></li>
             <li><a href="#proteccion">Planes de protección</a></li>
-            <li><a href="#tiendita">Tiendita CSG</a></li>
+            <li><a href="#creditienda">CrédiTienda</a></li>
             <li><a href="${C.enlaces.estadoCuenta}" target="_blank" rel="noopener">Estado de cuenta</a></li>
           </ul></div>
           <div><h3>Contacto</h3><ul>
