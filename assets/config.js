@@ -54,6 +54,17 @@ window.CSG = {
     ]
   },
 
+  creditienda: [            // Artículos reales de la tienda (precios del 8 dic 2026). Revisar precios cada mes.
+    { nombre: "Xiaomi Redmi Note 17", detalle: "8 GB · 256 GB", precio: 145000, foto: "redmi-note-17.jpg",
+      url: "https://tienditacsg.com/producto/xiaomi-redmi-note-17-8gb-256gb-negro/" },
+    { nombre: "Laptop HP 15", detalle: "Core 3 · 8 GB · 512 GB", precio: 229000, foto: "hp-15.jpg",
+      url: "https://tienditacsg.com/producto/hp-15-fd0331la-core-3-100u-8gb-512gb/" },
+    { nombre: "Pantalla Xiaomi 43\"", detalle: "Google TV 2026", precio: 109900, antes: 115000, foto: "xiaomi-tv-43.jpg",
+      url: "https://tienditacsg.com/producto/xiaomi-a-43-google-tv-2026/" },
+    { nombre: "Nintendo Switch 2", detalle: "Consola", precio: 285000, foto: "switch-2.jpg",
+      url: "https://tienditacsg.com/producto/nintendo-switch-2-us/" }
+  ],
+
   planes: [                 // Datos del sitio actual (dic 2026). PENDIENTE: detalle y precio de Cuidarte Más y Asistencia
     {
       id: "funerario",

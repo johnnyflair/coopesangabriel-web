@@ -559,3 +559,23 @@ section[id],#preguntas,#nosotros,.plan-card[id]{scroll-margin-top:84px}
 @media(hover:none){.solo-mouse{display:none}.solo-touch{display:inline}.arm__empty .solo-touch{display:block}.arm__tile{touch-action:manipulation;cursor:pointer}}
 .arm__mano--tap{right:auto;left:50%;bottom:50%;transform:translate(-50%,50%);animation:armTap 1.7s ease-in-out}
 @keyframes armTap{0%,20%{transform:translate(-50%,50%) scale(1)}35%{transform:translate(-50%,50%) scale(.8)}45%,100%{transform:translate(-50%,50%) scale(1)}}
+
+/* CrédiTienda: pasos + vitrina */
+#creditienda .steps span{display:block;font-size:.9rem;margin-top:2px}
+.ct__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:34px 0 14px;flex-wrap:wrap}
+.ct__head h3{margin:0;font-size:1.2rem}
+.ct__all{font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ct__all .icon{width:18px;height:18px}
+.ct__row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;overscroll-behavior-x:contain}
+.ct__card{scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.ct__card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.ct__img{position:relative;display:block;aspect-ratio:4/3;background:#fff;padding:14px;border-bottom:1px solid var(--line)}
+.ct__img img{width:100%;height:100%;object-fit:contain}
+.ct__tag{position:absolute;top:10px;left:10px;background:var(--csg-red);color:#fff;font-size:.75rem;font-weight:700;border-radius:99px;padding:3px 10px;z-index:1}
+.ct__body{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ct__body h4{margin:0;font-size:1rem}.ct__body h4 a{color:var(--ink)}
+.ct__det{margin:0;color:var(--ink-2);font-size:.85rem}
+.ct__price{margin:6px 0 10px;font-size:1.2rem;font-weight:700}
+.ct__price s{font-size:.85rem;color:var(--ink-2);font-weight:500;margin-left:4px}
+.ct__body .btn{margin-top:auto}
+@media(max-width:900px){.ct__row{grid-auto-columns:62%}}

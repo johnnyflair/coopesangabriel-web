@@ -373,6 +373,23 @@
     }
   });
 
+  /* ---------- CrédiTienda: vitrina ---------- */
+  $$("[data-creditienda]").forEach(box => {
+    box.innerHTML = (C.creditienda || []).map(x => `
+      <article class="ct__card">
+        <a class="ct__img" href="${x.url}" target="_blank" rel="noopener">
+          ${x.antes ? `<span class="ct__tag">Oferta</span>` : ""}
+          <img src="/assets/creditienda/${x.foto}" alt="${x.nombre}" loading="lazy" width="400" height="400" onerror="this.style.visibility='hidden'">
+        </a>
+        <div class="ct__body">
+          <h4><a href="${x.url}" target="_blank" rel="noopener">${x.nombre}</a></h4>
+          <p class="ct__det">${x.detalle}</p>
+          <p class="ct__price">${colones(x.precio)}${x.antes ? ` <s>${colones(x.antes)}</s>` : ""}</p>
+          <a class="btn btn--accent btn--block btn--sm" href="${waLink("Hola, quiero comprar con CrédiTienda: " + x.nombre.replace(/"/g, "''") + " (" + x.detalle + ").")}" target="_blank" rel="noopener">Lo quiero</a>
+        </div>
+      </article>`).join("");
+  });
+
   /* ---------- FAQ ---------- */
   $$("[data-faq]").forEach(box => {
     const n = +(box.dataset.faq || 99);

@@ -49,6 +49,26 @@ for (const [name, src] of Object.entries(NOSOTROS)) {
   } catch (e) { console.warn("✗ no se pudo traer", name, e.message); }
 }
 
+/* Fotos de CrédiTienda: se traen de la tienda al construir */
+const TIENDA = "https://tienditacsg.com/wp-content/uploads/";
+const CREDITIENDA = {
+  "redmi-note-17.jpg": "2026/10/Ilustracion1-119-1.jpg",
+  "hp-15.jpg": "2026/11/LP_1-LP2632-800x800.jpg",
+  "xiaomi-tv-43.jpg": "2026/10/TV_2-TEL0129-800x800.jpg",
+  "switch-2.jpg": "2026/10/44508.jpg"
+};
+fs.mkdirSync(path.join(DIST, "assets/creditienda"), { recursive: true });
+for (const [name, src] of Object.entries(CREDITIENDA)) {
+  const out = path.join(DIST, "assets/creditienda", name);
+  if (fs.existsSync(out)) continue;
+  try {
+    const r = await fetch(TIENDA + src, { signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error(r.status);
+    fs.writeFileSync(out, Buffer.from(await r.arrayBuffer()));
+    console.log("✓ foto", name);
+  } catch (e) { console.warn("✗ no se pudo traer", name, e.message); }
+}
+
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 for (const page of PRERENDER) {
