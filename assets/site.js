@@ -8,6 +8,7 @@
     check: '<path d="M5 12l5 5L20 7"/>',
     hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.3 15.6a1.5 1.5 0 0 1 2.4-1.8L8 15.5"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    party: '<path d="M4 20l4.5-12 7.5 7.5L4 20z"/><path d="M8.5 8l7.5 7.5M14 4.5c.5 1-.2 2.3-1.3 2.6M19.5 10c-1-.5-2.3.2-2.6 1.3M17 3v2M21 7h-2M16.5 7.5l2-2"/>',
     lifebuoy: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M15 9l3.4-3.4M9 15l-3.4 3.4M9 9L5.6 5.6M15 15l3.4 3.4"/>',
     cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>',
     heart: '<path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6z"/>',
@@ -246,13 +247,20 @@
     const sel = new Set();
     const toggle = (id, on) => { (on ?? !sel.has(id)) ? sel.add(id) : sel.delete(id); draw(); };
     const draw = () => {
-      tiles.innerHTML = C.planes.map(x => `
+      const libres = C.planes.filter(x => !sel.has(x.id));
+      tiles.innerHTML = !libres.length ? `
+        <div class="arm__done" role="status">
+          <span class="arm__confeti" aria-hidden="true">${"<i></i>".repeat(14)}</span>
+          <span class="arm__done-ic">${icon("party")}</span>
+          <strong>¡Protección completa!</strong>
+          <p>Ya llevás todos los servicios disponibles. Vos y tu familia quedan cubiertos de punta a punta.</p>
+        </div>` : libres.map(x => `
         <div class="arm__tile${sel.has(x.id) ? " is-on" : ""}" role="listitem button" tabindex="0" data-id="${x.id}" aria-pressed="${sel.has(x.id)}">
           <span class="plan-card__ic ic-${x.color}">${icon(x.icono || "heart", "icon--sm")}</span>
           <span class="arm__name"><strong>${x.nombre}</strong><span>${x.resumen}</span></span>
           <span class="arm__price">${x.precio ? "desde " + colones(x.precio) : "Por cotizar"}</span>
           <span class="arm__add">${icon(sel.has(x.id) ? "check" : "plus", "icon--sm")}</span>
-        </div>`).join("");
+        </div>`).join("") + (sel.size && libres.length <= 2 ? `<p class="arm__hint">Te ${libres.length === 1 ? "falta 1 servicio" : "faltan 2 servicios"} para la protección completa.</p>` : "");
       const L = C.planes.filter(x => sel.has(x.id));
       chips.innerHTML = L.map(x => `
         <div class="arm__chip"><span class="plan-card__ic ic-${x.color}">${icon(x.icono || "heart", "icon--sm")}</span>

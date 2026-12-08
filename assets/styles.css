@@ -534,3 +534,19 @@ section[id],#preguntas,#nosotros,.plan-card[id]{scroll-margin-top:84px}
 .plan-card__tbd{font-size:.9rem}
 .plan-card .btn{padding:10px 14px;font-size:.9rem}
 @media(max-width:900px){.plan-cards{grid-template-columns:none;grid-auto-columns:78%}.plan-card__sum{min-height:2.6em}}
+/* Celebración cuando ya están todos los servicios en la canasta */
+.arm__done{position:relative;overflow:hidden;min-height:260px;height:100%;border-radius:14px;background:rgba(255,255,255,.08);border:2px solid var(--csg-yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;animation:armPop .3s ease-out}
+.arm__done strong{font-size:1.45rem;margin:10px 0 6px}
+.arm__done p{margin:0;color:#c9ead3;max-width:32ch}
+.arm__done-ic{width:64px;height:64px;border-radius:50%;background:var(--csg-yellow);color:#3a2700;display:grid;place-items:center;animation:armBounce .7s ease-out}
+.arm__done-ic .icon{width:32px;height:32px}
+.arm__confeti{position:absolute;inset:0;pointer-events:none}
+.arm__confeti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;background:var(--csg-yellow);opacity:0;animation:armConfeti 1.6s ease-in forwards}
+.arm__confeti i:nth-child(3n){background:var(--csg-red)}.arm__confeti i:nth-child(3n+1){background:var(--csg-orange)}.arm__confeti i:nth-child(4n){background:#fff}
+.arm__confeti i:nth-child(1){left:6%;animation-delay:.05s}.arm__confeti i:nth-child(2){left:13%;animation-delay:.25s}.arm__confeti i:nth-child(3){left:20%;animation-delay:.1s}.arm__confeti i:nth-child(4){left:27%;animation-delay:.35s}.arm__confeti i:nth-child(5){left:34%;animation-delay:0s}.arm__confeti i:nth-child(6){left:41%;animation-delay:.3s}.arm__confeti i:nth-child(7){left:48%;animation-delay:.15s}.arm__confeti i:nth-child(8){left:55%;animation-delay:.4s}.arm__confeti i:nth-child(9){left:62%;animation-delay:.05s}.arm__confeti i:nth-child(10){left:69%;animation-delay:.28s}.arm__confeti i:nth-child(11){left:76%;animation-delay:.12s}.arm__confeti i:nth-child(12){left:83%;animation-delay:.38s}.arm__confeti i:nth-child(13){left:90%;animation-delay:.2s}.arm__confeti i:nth-child(14){left:95%;animation-delay:.45s}
+@keyframes armConfeti{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(300px) rotate(540deg)}}
+@keyframes armBounce{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.arm__done,.arm__done-ic{animation:none}.arm__confeti{display:none}}
+@media(max-width:900px){.arm__done{min-height:200px}}
+.arm__tiles:has(.arm__done){align-content:stretch}
+.arm__hint{margin:4px 2px 0;color:var(--csg-yellow);font-weight:600;font-size:.9rem}
