@@ -1,0 +1,17 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/servicios", "destination": "/#proteccion", "type": 301 },
+    { "source": "/planes-de-salud-360", "destination": "/#cuidarte-mas", "type": 301 },
+    { "source": "/planes-funerarios", "destination": "/#funerario", "type": 301 },
+    { "source": "/tiendita", "destination": "/#creditienda", "type": 301 },
+    { "source": "/estado-de-cuenta", "destination": "https://www.progrxweb.com/WS_CSG/", "type": 302 },
+    { "source": "/wp-admin", "destination": "/", "type": 301 },
+    { "source": "/wp-admin/**", "destination": "/", "type": 301 },
+    { "source": "/wp-login.php", "destination": "/", "type": 301 },
+    { "source": "/feed", "destination": "/", "type": 301 },
+    { "source": "/category/**", "destination": "/", "type": 301 },
+    { "source": "/author/**", "destination": "/", "type": 301 }
+  ]
+}

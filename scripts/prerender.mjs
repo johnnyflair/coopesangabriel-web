@@ -17,7 +17,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const DIST = path.join(ROOT, "dist");
 const SITE = "https://coopesangabriel.com/";
 
-const COPY = ["assets", "robots.txt", "sitemap.xml", "llms.txt",
+const COPY = ["assets", "robots.txt", "sitemap.xml", "llms.txt", "serve.json",
   "contacto.html", "proteccion.html"];
 const PRERENDER = ["index.html", "credicash.html", "nosotros.html"];
 
@@ -41,12 +41,18 @@ fs.mkdirSync(path.join(DIST, "assets/nosotros"), { recursive: true });
 for (const [name, src] of Object.entries(NOSOTROS)) {
   const out = path.join(DIST, "assets/nosotros", name);
   if (fs.existsSync(out)) continue;
-  try {
-    const r = await fetch(OLD + src, { signal: AbortSignal.timeout(15000) });
-    if (!r.ok) throw new Error(r.status);
-    fs.writeFileSync(out, Buffer.from(await r.arrayBuffer()));
-    console.log("✓ foto", name);
-  } catch (e) { console.warn("✗ no se pudo traer", name, e.message); }
+  if (fs.existsSync(path.join(ROOT, "assets/nosotros", name))) continue;   // ya está en el repo
+  /* 1) WordPress viejo  2) copia ya publicada en Railway (sirve cuando el dominio ya apunta al sitio nuevo) */
+  const fuentes = [OLD + src, "https://web-production-7c924ec9.up.railway.app/assets/nosotros/" + name];
+  for (const url of fuentes) {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
+      if (!r.ok || !/image/.test(r.headers.get("content-type") || "")) throw new Error(r.status);
+      fs.writeFileSync(out, Buffer.from(await r.arrayBuffer()));
+      console.log("✓ foto", name, "desde", new URL(url).host);
+      break;
+    } catch (e) { console.warn("✗ no se pudo traer", name, "de", new URL(url).host, e.message); }
+  }
 }
 
 /* Fotos de CrédiTienda: se traen de la tienda al construir */
