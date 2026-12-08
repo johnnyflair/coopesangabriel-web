@@ -488,3 +488,4 @@ section[id],#preguntas,#nosotros,.plan-card[id]{scroll-margin-top:84px}
 .contact-list .contact-row:last-child{border-bottom:0}
 @media(min-width:701px){.contact-row--full{flex-wrap:wrap;row-gap:4px}.contact-row--full > a{flex-basis:100%;margin-left:46px;text-align:left;font-size:.95rem}}
 @media(min-width:701px){.contact-list .contact-row:nth-last-child(2):nth-child(odd){border-bottom:1px solid var(--line)}}
+.brand-chip strong,.brand-chip__tag{display:block;line-height:1.25}.brand-chip__sep{display:none}@media (min-width:900px){.brand-chip__tag{white-space:nowrap}}
