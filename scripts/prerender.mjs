@@ -35,7 +35,6 @@ const NOSOTROS = {
   "consejo-de-administracion.jpg": "2026/06/Consejo-de-administracion-.jpg",
   "comite-de-vigilancia.jpg": "2026/06/Comite-de-vigilancia.jpg",
   "comite-de-educacion.jpg": "2026/06/Comite-de-educacion.jpg",
-  "organos-directores.png": "2026/08/Modelo-completo.png",
   "fecoser.png": "2020/12/fecoser-150x121.png"
 };
 fs.mkdirSync(path.join(DIST, "assets/nosotros"), { recursive: true });
