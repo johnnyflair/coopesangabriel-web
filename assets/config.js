@@ -80,10 +80,10 @@ window.CSG = {
       pago: "Rebajo de planilla"
     },
     {
-      id: "seguros-ins",
-      nombre: "Seguros colectivos INS",
+      id: "seguros-colectivos",
+      nombre: "Seguros colectivos",
       icono: "shield",
-      resumen: "Vida e incendio en póliza colectiva del INS.",
+      resumen: "Vida e incendio en póliza colectiva.",
       color: "yellow",
       beneficios: ["Vida: ₡5.000.000", "Gastos funerarios: ₡2.000.000", "Incendio y asistencia en el hogar"],
       precio: null,            // PENDIENTE (según póliza)
