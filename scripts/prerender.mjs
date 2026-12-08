@@ -18,14 +18,36 @@ const DIST = path.join(ROOT, "dist");
 const SITE = "https://coopesangabriel.com/";
 
 const COPY = ["assets", "robots.txt", "sitemap.xml", "llms.txt",
-  "contacto.html", "nosotros.html", "proteccion.html"];
-const PRERENDER = ["index.html", "credicash.html"];
+  "contacto.html", "proteccion.html"];
+const PRERENDER = ["index.html", "credicash.html", "nosotros.html"];
 
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
 for (const f of COPY) {
   const src = path.join(ROOT, f);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(DIST, f), { recursive: true });
+}
+
+/* Fotos de Nosotros: si no están en el repo, se traen del sitio actual al construir.
+   PENDIENTE: guardar los originales en assets/nosotros/ para no depender del sitio viejo. */
+const OLD = "https://coopesangabriel.com/wp-content/uploads/";
+const NOSOTROS = {
+  "consejo-de-administracion.jpg": "2026/06/Consejo-de-administracion-.jpg",
+  "comite-de-vigilancia.jpg": "2026/06/Comite-de-vigilancia.jpg",
+  "comite-de-educacion.jpg": "2026/06/Comite-de-educacion.jpg",
+  "organos-directores.png": "2026/08/Modelo-completo.png",
+  "fecoser.png": "2020/12/fecoser-150x121.png"
+};
+fs.mkdirSync(path.join(DIST, "assets/nosotros"), { recursive: true });
+for (const [name, src] of Object.entries(NOSOTROS)) {
+  const out = path.join(DIST, "assets/nosotros", name);
+  if (fs.existsSync(out)) continue;
+  try {
+    const r = await fetch(OLD + src, { signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error(r.status);
+    fs.writeFileSync(out, Buffer.from(await r.arrayBuffer()));
+    console.log("✓ foto", name);
+  } catch (e) { console.warn("✗ no se pudo traer", name, e.message); }
 }
 
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");

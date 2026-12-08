@@ -73,7 +73,7 @@
     ["#credicash", "CrédiCash"],
     ["#proteccion", "Protección"],
     ["#tiendita", "Tiendita"],
-    ["#nosotros", "Nosotros"],
+    ["/nosotros", "Nosotros"],
     ["#contacto", "Contacto"]
   ];
   const header = $("#site-header");
