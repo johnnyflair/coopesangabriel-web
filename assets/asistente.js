@@ -26,8 +26,8 @@
     abonos: () => ({ t: "Podés hacer abonos o cancelar el crédito antes, sin penalidad.", q: ["¿Cuánto pagaría?"] }),
     salud: () => { const p = plan("cuidarte-mas"); return { t: `${p.nombre}: ${p.resumen} Se paga por rebajo de planilla; ${precio(p)}.`, ir: "#cuidarte-mas", q: ["Plan funerario", "Seguros"], wa: "Hola, quiero información de " + p.nombre + "." }; },
     funerario: () => { const p = plan("funerario"); return { t: `${p.nombre}: ${p.cubre} Se paga por rebajo de planilla, ${precio(p)}.`, ir: "#funerario", q: ["Planes de salud", "Seguros"], wa: "Hola, quiero información de los planes funerarios." }; },
-    asistencia: () => { const p = plan("asistencia"); return { t: `${p.nombre}: ${p.resumen} Incluye ${p.cubre.toLowerCase()}. Se paga por rebajo de planilla; ${precio(p)}.`, ir: "#asistencia", q: ["Plan funerario", "Seguros"], wa: "Hola, quiero información de Asistencia." }; },
-    seguros: () => { const p = plan("seguros-colectivos"); return { t: `${p.nombre}: ${p.cubre}`, ir: "#seguros-colectivos", q: ["Plan funerario", "Asistencia"], wa: "Hola, quiero información de los seguros." }; },
+    asistencia: () => { const p = plan("asistencia"); return { t: `${p.nombre}: ${p.resumen} Incluye ${p.cubre.toLowerCase()}. Se paga por rebajo de planilla; ${precio(p)}.`, ir: "#asistencia", q: ["Plan funerario", "Seguros"], wa: "Hola, quiero información de Asistencias." }; },
+    seguros: () => { const p = plan("seguros-colectivos"); return { t: `${p.nombre}: ${p.cubre}`, ir: "#seguros-colectivos", q: ["Plan funerario", "Asistencias"], wa: "Hola, quiero información de los seguros." }; },
     tiendita: () => ({ t: "Con CrédiTienda comprás a cuotas en la Tiendita CSG, con rebajo de planilla.", link: { href: C.enlaces.tiendita, txt: "Ir a la Tiendita" }, q: ["Planes de salud"] }),
     estado: () => ({ t: "Podés consultar tu estado de cuenta en línea.", link: { href: C.enlaces.estadoCuenta, txt: "Ver mi estado de cuenta" } }),
     contacto: () => {
@@ -65,7 +65,7 @@
     [/estado de cuenta|saldo|cu[aá]nto debo|mi cuenta/, "estado"],
     [/horario|abren|cierran|direcci|d[oó]nde|ubica|oficina|tel[eé]fono|correo|contact|llamar/, "contacto"]
   ];
-  const BOTONES = { "¿Califico para CrédiCash?": "califico", "Requisitos": "requisitos", "¿Cuánto pagaría?": "cuota", "¿Necesito fiador?": "fiador", "¿Cuánto tarda?": "tiempo", "Planes de salud": "salud", "Plan funerario": "funerario", "Seguros colectivos": "seguros", "Seguros": "seguros", "Asistencia": "asistencia" };
+  const BOTONES = { "¿Califico para CrédiCash?": "califico", "Requisitos": "requisitos", "¿Cuánto pagaría?": "cuota", "¿Necesito fiador?": "fiador", "¿Cuánto tarda?": "tiempo", "Planes de salud": "salud", "Plan funerario": "funerario", "Seguros colectivos": "seguros", "Seguros": "seguros", "Asistencia": "asistencia", "Asistencias": "asistencia" };
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const entender = txt => { const t = norm(txt); for (const [re, id] of REGLAS) if (re.test(t) || re.test(txt.toLowerCase())) return id; return null; };
 

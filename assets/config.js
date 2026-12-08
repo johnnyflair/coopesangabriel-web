@@ -93,7 +93,7 @@ window.CSG = {
     },
     {
       id: "asistencia",
-      nombre: "Asistencia",
+      nombre: "Asistencias",
       icono: "lifebuoy",
       color: "green",
       resumen: "Ayuda cuando la necesitás.",
