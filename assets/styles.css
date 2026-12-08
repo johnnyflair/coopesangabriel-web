@@ -523,3 +523,14 @@ section[id],#preguntas,#nosotros,.plan-card[id]{scroll-margin-top:84px}
 .arm__empty[hidden],.arm__sum[hidden]{display:none}
 @media(max-width:600px){.arm__name span{display:none}.arm__tile{padding:10px 12px;gap:10px}.arm__price{font-size:.85rem}}
 @media(hover:none){.arm__empty strong::after{content:" o tocalos"}.arm__empty small{display:none}}
+/* Tarjetas de protección: una fila; con más de 4, scroll lateral */
+.plan-cards{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.plan-card{scroll-snap-align:start;padding:18px;border-top-width:4px}
+.plan-card__ic{width:36px;height:36px;border-radius:10px}
+.plan-card h3{margin:10px 0 2px;font-size:1.05rem}
+.plan-card__sum{font-size:.85rem;margin:0 0 10px;min-height:2.6em}
+.plan-card__list{gap:6px;font-size:.85rem;margin:0 0 14px}
+.plan-card__price{font-size:1.15rem}
+.plan-card__tbd{font-size:.9rem}
+.plan-card .btn{padding:10px 14px;font-size:.9rem}
+@media(max-width:900px){.plan-cards{grid-template-columns:none;grid-auto-columns:78%}.plan-card__sum{min-height:2.6em}}
