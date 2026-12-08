@@ -6,6 +6,7 @@
   /* ---------- Íconos (SVG en línea, sin dependencias) ---------- */
   const P = {
     check: '<path d="M5 12l5 5L20 7"/>',
+    lifebuoy: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M15 9l3.4-3.4M9 15l-3.4 3.4M9 9L5.6 5.6M15 15l3.4 3.4"/>',
     cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>',
     heart: '<path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6z"/>',
     flower: '<circle cx="12" cy="9" r="2.5"/><path d="M12 11.5V21M12 6.5a3 3 0 1 0-3 3M12 6.5a3 3 0 1 1 3 3M9 9.5a3 3 0 1 0 3 2M15 9.5a3 3 0 1 1-3 2M12 17c-2 0-4-1-5-3M12 17c2 0 4-1 5-3"/>',
@@ -27,7 +28,7 @@
   const icon = (n, cls = "") => `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ""}</svg>`;
   window.CSGicon = icon;
 
-  const colones = n => "₡" + Math.round(n).toLocaleString("es-CR");
+  const colones = n => "₡" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
   /* ---------- Origen de la visita ----------
      Guarda de dónde viene la persona (campaña, red o búsqueda) durante 30 días
@@ -217,45 +218,22 @@
   });
 
   /* ---------- Planes: tarjetas ---------- */
-  const ICONS = { red: "heart", orange: "flower", yellow: "shield" };
-  const precioTxt = p => p ? `<span class="plan-card__from">desde</span> <strong>${colones(p)}</strong> <span class="plan-card__from">/mes</span>` : `<strong class="plan-card__tbd">Precio por confirmar</strong>`;
+  const precioTxt = p => p ? `<span class="plan-card__from">desde</span> <strong>${colones(p)}</strong> <span class="plan-card__from">/mes</span>` : `<strong class="plan-card__tbd">Cotizalo por WhatsApp</strong>`;
   $$("[data-planes-cards]").forEach(box => {
     box.innerHTML = C.planes.map(x => `
       <article class="plan-card plan-card--${x.color}" id="${x.id}">
-        <span class="plan-card__ic ic-${x.color}">${icon(ICONS[x.color] || "heart")}</span>
+        <span class="plan-card__ic ic-${x.color}">${icon(x.icono || "heart")}</span>
         <h3>${x.nombre}</h3>
         <p class="plan-card__sum">${x.resumen}</p>
         <ul class="plan-card__list">${x.beneficios.map(b => `<li>${icon("check", "icon--sm")}<span>${b}</span></li>`).join("")}</ul>
         <div class="plan-card__foot">
           <p class="plan-card__price">${precioTxt(x.precio)}</p>
-          <a class="btn btn--primary btn--block" href="${waLink("Hola, quiero el plan " + x.nombre + ".")}" target="_blank" rel="noopener">Quiero este plan</a>
+          <a class="btn btn--primary btn--block" href="${waLink("Hola, quiero información de " + x.nombre + ".")}" target="_blank" rel="noopener">Quiero este plan</a>
           <details class="plan-card__details"><summary>Ver detalle</summary>
             <dl><dt>Qué cubre</dt><dd>${x.cubre}</dd><dt>Costo</dt><dd>${x.costo}</dd><dt>Forma de pago</dt><dd>${x.pago}</dd></dl>
           </details>
         </div>
       </article>`).join("");
-  });
-
-  /* ---------- Planes: armá tu protección ---------- */
-  $$("[data-planes-builder]").forEach(box => {
-    const list = $("[data-builder-list]", box);
-    list.innerHTML = C.planes.map((x, i) => `
-      <label class="builder__item">
-        <input type="checkbox" value="${i}" ${i < 2 ? "checked" : ""}>
-        <span class="plan-card__ic ic-${x.color}">${icon(ICONS[x.color] || "heart", "icon--sm")}</span>
-        <span class="builder__name"><strong>${x.nombre}</strong><span>${x.resumen}</span></span>
-        <span class="builder__price">${x.precio ? colones(x.precio) + "/mes" : "Por confirmar"}</span>
-      </label>`).join("");
-    const total = $("[data-builder-total]", box), note = $("[data-builder-note]", box), cta = $("[data-builder-cta]", box);
-    const update = () => {
-      const sel = $$("input:checked", list).map(i => C.planes[+i.value]);
-      const allPriced = sel.length && sel.every(x => x.precio);
-      total.textContent = !sel.length ? "₡0" : allPriced ? colones(sel.reduce((a, x) => a + x.precio, 0)) : "Te lo cotizamos";
-      note.textContent = sel.length ? (allPriced ? "Se rebaja de tu planilla cada mes." : "Te confirmamos el monto exacto por WhatsApp.") : "Escogé al menos un plan.";
-      cta.href = waLink(sel.length ? "Hola, quiero estos planes: " + sel.map(x => x.nombre).join(", ") + "." : "Hola, quiero información de los planes de protección.");
-      $$(".builder__item", list).forEach(l => l.classList.toggle("is-on", $("input", l).checked));
-    };
-    list.addEventListener("change", update); update();
   });
 
   /* ---------- FAQ ---------- */

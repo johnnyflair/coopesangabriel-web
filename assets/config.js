@@ -54,41 +54,53 @@ window.CSG = {
     ]
   },
 
-  planes: [                 // PENDIENTE: coberturas y precios reales
+  planes: [                 // Datos del sitio actual (dic 2026). PENDIENTE: detalle y precio de Cuidarte Más y Asistencia
+    {
+      id: "funerario",
+      nombre: "Planes funerarios",
+      icono: "flower",
+      color: "orange",
+      resumen: "Plan 9 + 2 con beneficio de villas.",
+      beneficios: ["Hasta 9 personas y 2 mascotas", "De frontera a frontera, con cremación", "Capillas en sedes y portátiles", "Beneficio de villas vacacionales"],
+      precio: 6000,            // "desde" ₡6.000 al mes
+      cubre: "Plan 9 + 2: hasta 9 personas y 2 mascotas, cobertura de frontera a frontera, cremación para personas y mascotas, capillas en sedes y portátiles, y beneficio de villas vacacionales.",
+      costo: "Desde ₡6.000 al mes",
+      pago: "Rebajo de planilla"
+    },
     {
       id: "cuidarte-mas",
       nombre: "Cuidarte Más",
       icono: "heart",
-      resumen: "Plan de salud para vos y tu familia.",
       color: "red",
-      beneficios: ["Beneficio por confirmar", "Beneficio por confirmar", "Beneficio por confirmar"],
-      precio: null,            // PENDIENTE: monto mensual en colones, ej. 8500
-      cubre: "Coberturas por confirmar",
-      costo: "Por confirmar",
-      pago: "Rebajo de planilla"
-    },
-    {
-      id: "funerario",
-      nombre: "Plan funerario",
-      icono: "flower",
-      resumen: "Tranquilidad para tu familia en el momento más difícil.",
-      color: "orange",
-      beneficios: ["Servicio funerario familiar", "Cobertura por confirmar", "Cobertura por confirmar"],
-      precio: null,            // PENDIENTE
-      cubre: "Servicio funerario familiar (detalle por confirmar)",
-      costo: "Por confirmar",
+      resumen: "Plan de salud pensado para vos.",
+      beneficios: ["Ópticas", "Beneficios de salud"],
+      precio: null,
+      cubre: "Plan de salud con beneficios en ópticas",
+      costo: "Te lo confirmamos por WhatsApp",
       pago: "Rebajo de planilla"
     },
     {
       id: "seguros-colectivos",
-      nombre: "Seguros colectivos",
+      nombre: "Seguros",
       icono: "shield",
-      resumen: "Vida e incendio en póliza colectiva.",
       color: "yellow",
-      beneficios: ["Vida: ₡5.000.000", "Gastos funerarios: ₡2.000.000", "Incendio y asistencia en el hogar"],
-      precio: null,            // PENDIENTE (según póliza)
+      resumen: "Pólizas colectivas de vida e incendio.",
+      beneficios: ["Vida: ₡5.000.000", "Gastos funerarios: ₡2.000.000", "Incendio y rayo"],
+      precio: null,
       cubre: "Vida: ₡5.000.000 por muerte natural o accidental y ₡2.000.000 para gastos funerarios. Incendio: incendio y rayo, coberturas C y D, asistencia en el hogar.",
       costo: "Según póliza",
+      pago: "Rebajo de planilla"
+    },
+    {
+      id: "asistencia",
+      nombre: "Asistencia",
+      icono: "lifebuoy",
+      color: "green",
+      resumen: "Ayuda cuando la necesitás.",
+      beneficios: ["Asistencia en el hogar"],
+      precio: null,
+      cubre: "Asistencia en el hogar",
+      costo: "Te lo confirmamos por WhatsApp",
       pago: "Rebajo de planilla"
     }
   ],

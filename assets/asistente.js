@@ -7,10 +7,10 @@
   const C = window.CSG, icon = window.CSGicon, wa = window.CSGwa;
   if (!C || !icon || !wa) return;
   const cc = C.credicash, k = C.contacto;
-  const colones = n => "₡" + Math.round(n).toLocaleString("es-CR");
+  const colones = n => "₡" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   const evento = (nombre, datos) => { try { if (window.gtag) gtag("event", nombre, datos || {}); } catch (e) {} };
   const plan = id => C.planes.find(p => p.id === id) || {};
-  const precio = p => p.precio ? `${colones(p.precio)} por mes` : "el precio te lo confirmamos por WhatsApp";
+  const precio = p => p.precio ? `desde ${colones(p.precio)} al mes` : "el precio te lo confirmamos por WhatsApp";
 
   /* ---------- Respuestas ---------- */
   const R = {
@@ -24,9 +24,10 @@
     tiempo: () => ({ t: `El trámite es 100% digital: nos escribís, firmás desde el celular y recibís el dinero en ${cc.desembolso}.`, q: ["Requisitos", "¿Califico para CrédiCash?"] }),
     asociado: () => ({ t: "No tenés que afiliarte. CrédiCash no requiere afiliación ni aporte de capital.", q: ["Requisitos"] }),
     abonos: () => ({ t: "Podés hacer abonos o cancelar el crédito antes, sin penalidad.", q: ["¿Cuánto pagaría?"] }),
-    salud: () => { const p = plan("cuidarte-mas"); return { t: `${p.nombre}: ${p.resumen} Se paga por rebajo de planilla; ${precio(p)}.`, ir: "#cuidarte-mas", q: ["Plan funerario", "Seguros colectivos"], wa: "Hola, quiero información de " + p.nombre + "." }; },
-    funerario: () => { const p = plan("funerario"); return { t: `${p.nombre}: ${p.resumen} Se paga por rebajo de planilla; ${precio(p)}.`, ir: "#funerario", q: ["Planes de salud", "Seguros colectivos"], wa: "Hola, quiero información del " + p.nombre + "." }; },
-    seguros: () => { const p = plan("seguros-colectivos"); return { t: `${p.nombre}: ${p.cubre}`, ir: "#seguros-colectivos", q: ["Planes de salud", "Plan funerario"], wa: "Hola, quiero información de los seguros colectivos." }; },
+    salud: () => { const p = plan("cuidarte-mas"); return { t: `${p.nombre}: ${p.resumen} Se paga por rebajo de planilla; ${precio(p)}.`, ir: "#cuidarte-mas", q: ["Plan funerario", "Seguros"], wa: "Hola, quiero información de " + p.nombre + "." }; },
+    funerario: () => { const p = plan("funerario"); return { t: `${p.nombre}: ${p.cubre} Se paga por rebajo de planilla, ${precio(p)}.`, ir: "#funerario", q: ["Planes de salud", "Seguros"], wa: "Hola, quiero información de los planes funerarios." }; },
+    asistencia: () => { const p = plan("asistencia"); return { t: `${p.nombre}: ${p.resumen} Incluye ${p.cubre.toLowerCase()}. Se paga por rebajo de planilla; ${precio(p)}.`, ir: "#asistencia", q: ["Plan funerario", "Seguros"], wa: "Hola, quiero información de Asistencia." }; },
+    seguros: () => { const p = plan("seguros-colectivos"); return { t: `${p.nombre}: ${p.cubre}`, ir: "#seguros-colectivos", q: ["Plan funerario", "Asistencia"], wa: "Hola, quiero información de los seguros." }; },
     tiendita: () => ({ t: "Con CrédiTienda comprás a cuotas en la Tiendita CSG, con rebajo de planilla.", link: { href: C.enlaces.tiendita, txt: "Ir a la Tiendita" }, q: ["Planes de salud"] }),
     estado: () => ({ t: "Podés consultar tu estado de cuenta en línea.", link: { href: C.enlaces.estadoCuenta, txt: "Ver mi estado de cuenta" } }),
     contacto: () => {
@@ -57,13 +58,14 @@
     [/asociad|afiliac|afiliar|socio/, "asociado"],
     [/abono|cancelar|adelant|penal|anticip/, "abonos"],
     [/salud|m[eé]dic|cuidarte/, "salud"],
-    [/funer|sepel|fallec/, "funerario"],
+    [/funer|sepel|fallec|9 ?\+ ?2|villa/, "funerario"],
+    [/asistencia|grua|gr[uú]a|cerrajer|plomer/, "asistencia"],
     [/seguro|\bins\b|incendio|p[oó]liza/, "seguros"],
     [/tiend|comprar|electro|art[ií]culo/, "tiendita"],
     [/estado de cuenta|saldo|cu[aá]nto debo|mi cuenta/, "estado"],
     [/horario|abren|cierran|direcci|d[oó]nde|ubica|oficina|tel[eé]fono|correo|contact|llamar/, "contacto"]
   ];
-  const BOTONES = { "¿Califico para CrédiCash?": "califico", "Requisitos": "requisitos", "¿Cuánto pagaría?": "cuota", "¿Necesito fiador?": "fiador", "¿Cuánto tarda?": "tiempo", "Planes de salud": "salud", "Plan funerario": "funerario", "Seguros colectivos": "seguros" };
+  const BOTONES = { "¿Califico para CrédiCash?": "califico", "Requisitos": "requisitos", "¿Cuánto pagaría?": "cuota", "¿Necesito fiador?": "fiador", "¿Cuánto tarda?": "tiempo", "Planes de salud": "salud", "Plan funerario": "funerario", "Seguros colectivos": "seguros", "Seguros": "seguros", "Asistencia": "asistencia" };
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const entender = txt => { const t = norm(txt); for (const [re, id] of REGLAS) if (re.test(t) || re.test(txt.toLowerCase())) return id; return null; };
 
