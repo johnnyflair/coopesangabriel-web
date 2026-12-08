@@ -15,7 +15,7 @@ window.CSG = {
     whatsapp: "50661565903",          // WhatsApp oficial (confirmado 4 dic 2026)
     whatsappVisible: "6156-5903",
     telefono: "4001-2656",                 // Fijo, del sitio actual
-    correo: "clienteselecto@coopesangabriel.com",
+    correo: "info@coopesangabriel.com",
     movil: "",                              // Vacío: el móvil oficial es el mismo WhatsApp
     direccion: "Zapote, San José: 150 m oeste del Registro Nacional, Centro Comercial Plaza del Castillo, 2.º piso, local 30",
     horario: "Lunes a viernes, 8:00 a.m. a 5:00 p.m.",
