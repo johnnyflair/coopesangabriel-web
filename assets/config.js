@@ -71,7 +71,7 @@ window.CSG = {
 
   /* CrédiTienda: solo financiamiento (no vende de contado) */
   creditiendaCredito: {
-    minimo: 50000,
+    minimo: 100000,           // Confirmado por la Coope (8 dic 2026)
     plazos: [3, 6, 9, 12, 18, 24, 30, 36],   // según el monto de compra
     plazoVitrina: 12,         // plazo con el que se muestra la cuota en la vitrina
     comision: 8,              // % de formalización, se suma al pagaré
