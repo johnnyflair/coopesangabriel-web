@@ -69,7 +69,9 @@ for (const page of PRERENDER) {
   d.querySelectorAll('script[src*="googletagmanager"], script[src*="connect.facebook"], script[src*="tiktok"]').forEach(s => s.remove());
   d.documentElement.setAttribute("data-prerendered", "true");
 
-  const html = "<!doctype html>\n" + d.documentElement.outerHTML;
+  const V = process.env.RAILWAY_GIT_COMMIT_SHA ? process.env.RAILWAY_GIT_COMMIT_SHA.slice(0, 7) : Date.now().toString(36);
+  const html = ("<!doctype html>\n" + d.documentElement.outerHTML)
+    .replace(/((?:src|href)="\/?assets\/[\w.-]+\.(?:js|css))"/g, `$1?v=${V}"`);
   fs.writeFileSync(path.join(DIST, page), html);
   const text = d.body.textContent.replace(/\s+/g, " ").trim();
   console.log(`✓ ${page}: ${html.length} bytes de HTML, ${text.length} caracteres de texto`);
