@@ -25,7 +25,7 @@ window.CSG = {
   /* Medición: pegar aquí los IDs cuando existan las cuentas.
      Vacío = no se carga nada. */
   medicion: {
-    ga4: "",          // PENDIENTE: ID de Google Analytics 4, ej. "G-XXXXXXX"
+    ga4: "G-KD1DPVG3B6",   // GA4: cuenta «Coope San Gabriel», propiedad coopesangabriel.com (8 dic 2026)
     metaPixel: "",    // PENDIENTE: ID del píxel de Meta, ej. "123456789012345"
     tiktokPixel: ""   // PENDIENTE: ID del píxel de TikTok, ej. "CXXXXXXXXXXXXXXX"
   },
