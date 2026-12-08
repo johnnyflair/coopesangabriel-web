@@ -31,7 +31,7 @@ window.CSG = {
   },
 
   enlaces: {
-    estadoCuenta: "https://coopesangabriel.com/estado-de-cuenta/", // PENDIENTE: URL real del estado de cuenta
+    estadoCuenta: "https://www.progrxweb.com/WS_CSG/",
     tiendita: "https://tienditacsg.com",                         // PENDIENTE: confirmar cuál dominio queda (hay dos)
     facebook: "https://www.facebook.com/CoopeSanGabrielRL",
     instagram: "https://www.instagram.com/coopesangabriel/",
