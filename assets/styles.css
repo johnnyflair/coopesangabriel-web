@@ -522,7 +522,6 @@ section[id],#preguntas,#nosotros,.plan-card[id]{scroll-margin-top:84px}
 [data-armador] .builder__grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}@media(max-width:900px){[data-armador] .builder__grid{grid-template-columns:1fr}}
 .arm__empty[hidden],.arm__sum[hidden]{display:none}
 @media(max-width:600px){.arm__name span{display:none}.arm__tile{padding:10px 12px;gap:10px}.arm__price{font-size:.85rem}}
-@media(hover:none){.arm__empty strong::after{content:" o tocalos"}.arm__empty small{display:none}}
 /* Tarjetas de protección: una fila; con más de 4, scroll lateral */
 .plan-cards{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;overscroll-behavior-x:contain}
 .plan-card{scroll-snap-align:start;padding:18px;border-top-width:4px}
@@ -554,3 +553,9 @@ section[id],#preguntas,#nosotros,.plan-card[id]{scroll-margin-top:84px}
 .arm__ghost--demo{z-index:5;box-shadow:0 14px 30px rgba(0,0,0,.25);border-color:var(--csg-yellow)}
 .arm__mano{position:absolute;right:18%;bottom:-14px;width:34px;height:34px;border-radius:50%;background:var(--csg-yellow);color:#3a2700;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .arm__mano .icon{width:20px;height:20px}
+
+/* Táctil: sin arrastre, scroll libre */
+.solo-touch{display:none}
+@media(hover:none){.solo-mouse{display:none}.solo-touch{display:inline}.arm__empty .solo-touch{display:block}.arm__tile{touch-action:manipulation;cursor:pointer}}
+.arm__mano--tap{right:auto;left:50%;bottom:50%;transform:translate(-50%,50%);animation:armTap 1.7s ease-in-out}
+@keyframes armTap{0%,20%{transform:translate(-50%,50%) scale(1)}35%{transform:translate(-50%,50%) scale(.8)}45%,100%{transform:translate(-50%,50%) scale(1)}}

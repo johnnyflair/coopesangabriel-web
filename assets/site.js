@@ -276,7 +276,26 @@
     chips.addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b) toggle(b.dataset.rm, false); });
     /* Arrastre con mouse o dedo (pointer events); si no se mueve, cuenta como toque */
     let drag = null;
+    /* En pantallas táctiles no se arrastra (choca con el scroll): se toca y la tarjeta vuela a la canasta */
+    const volar = t => {
+      if (!box.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const a = t.getBoundingClientRect(), z = zone.getBoundingClientRect(), b = box.getBoundingClientRect();
+      const g = t.cloneNode(true); g.classList.add("arm__ghost", "arm__ghost--demo"); g.setAttribute("aria-hidden", "true"); g.removeAttribute("tabindex");
+      g.style.cssText = `position:absolute;left:${a.left - b.left}px;top:${a.top - b.top}px;width:${a.width}px;transform:none`;
+      box.appendChild(g);
+      const dx = z.left + z.width / 2 - (a.left + a.width / 2), dy = z.top + 40 - (a.top + a.height / 2);
+      g.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(.6)`, opacity: 0 }], { duration: 550, easing: "cubic-bezier(.5,0,.3,1)" }).finished.then(() => g.remove(), () => g.remove());
+    };
+    tiles.addEventListener("click", e => {
+      const t = e.target.closest(".arm__tile");
+      if (!t || ultimoPuntero !== "touch") return;
+      if (!sel.has(t.dataset.id)) volar(t);
+      toggle(t.dataset.id);
+    });
+    let ultimoPuntero = "mouse";
     tiles.addEventListener("pointerdown", e => {
+      ultimoPuntero = e.pointerType;
+      if (e.pointerType === "touch") return;
       const t = e.target.closest(".arm__tile"); if (!t || e.button > 0) return;
       drag = { t, id: t.dataset.id, x: e.clientX, y: e.clientY, ghost: null };
       t.setPointerCapture(e.pointerId);
@@ -325,10 +344,18 @@
         ghost.style.cssText = `position:absolute;left:${a.left - b.left}px;top:${a.top - b.top}px;width:${a.width}px;transform:none`;
         const mano = document.createElement("span");
         mano.className = "arm__mano"; mano.setAttribute("aria-hidden", "true"); mano.innerHTML = icon("hand");
+        const tactil = matchMedia("(hover: none)").matches;
+        if (tactil) { mano.classList.add("arm__mano--tap"); }
         ghost.appendChild(mano); box.appendChild(ghost);
         const dx = z.left + z.width / 2 - (a.left + a.width / 2), dy = z.top + Math.min(70, z.height / 3) - (a.top + a.height / 2);
         t.classList.add("is-dragging");
-        const anim = ghost.animate([
+        const anim = tactil ? ghost.animate([
+          { transform: "translate(0,0) scale(1)", opacity: 0 },
+          { transform: "translate(0,0) scale(1)", opacity: 1, offset: .2 },
+          { transform: "translate(0,0) scale(.96)", opacity: 1, offset: .35 },
+          { transform: "translate(0,0) scale(1)", opacity: 1, offset: .45 },
+          { transform: `translate(${dx}px,${dy}px) scale(.6)`, opacity: 0 }
+        ], { duration: 1700, easing: "cubic-bezier(.5,0,.3,1)" }) : ghost.animate([
           { transform: "translate(0,0) scale(1)", opacity: 0 },
           { transform: "translate(0,0) scale(1.03) rotate(-2deg)", opacity: 1, offset: .15 },
           { transform: `translate(${dx}px,${dy}px) scale(.96) rotate(-2deg)`, opacity: 1, offset: .7 },
