@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Enviando imagen…</title>
+<p style="font-family:sans-serif">Enviando la imagen a Facebook…</p>
+<script>
+(async()=>{const n=new URLSearchParams(location.search).get('f')||'portada-facebook-navidad.jpg';
+const b=await (await fetch('/assets/social/'+n,{cache:'no-store'})).blob();
+if(window.opener){window.opener.postMessage({csgImagen:b,nombre:n},'*');setTimeout(()=>window.close(),800);}})();
+</script>
