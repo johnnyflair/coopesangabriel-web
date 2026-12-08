@@ -26,7 +26,7 @@ window.CSG = {
      Vacío = no se carga nada. */
   medicion: {
     ga4: "G-KD1DPVG3B6",   // GA4: cuenta «Coope San Gabriel», propiedad coopesangabriel.com (8 dic 2026)
-    metaPixel: "",    // PENDIENTE: ID del píxel de Meta, ej. "123456789012345"
+    metaPixel: "1690217706163089",   // Píxel «Sitio web Coope San Gabriel», negocio 1430398130403315 (8 dic 2026)
     tiktokPixel: ""   // PENDIENTE: ID del píxel de TikTok, ej. "CXXXXXXXXXXXXXXX"
   },
 
