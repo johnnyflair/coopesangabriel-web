@@ -16,4 +16,4 @@ User-agent: Bingbot
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://coopesangabriel.com/sitemap.xml
+Sitemap: https://www.coopesangabriel.com/sitemap.xml

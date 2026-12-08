@@ -15,7 +15,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DIST = path.join(ROOT, "dist");
-const SITE = "https://coopesangabriel.com/";
+const SITE = "https://www.coopesangabriel.com/";
 
 const COPY = ["assets", "robots.txt", "sitemap.xml", "llms.txt", "serve.json",
   "contacto.html", "proteccion.html"];
