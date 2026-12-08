@@ -75,8 +75,8 @@
   const here = "";
   const links = [
     ["#credicash", "CrédiCash"],
-    ["#proteccion", "Protección"],
     ["#creditienda", "CrédiTienda"],
+    ["#proteccion", "Protección"],
     ["/nosotros", "Nosotros"],
     ["#contacto", "Contacto"]
   ];
