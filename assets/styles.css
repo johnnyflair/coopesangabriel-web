@@ -579,3 +579,9 @@ section[id],#preguntas,#nosotros,.plan-card[id]{scroll-margin-top:84px}
 .ct__price s{font-size:.85rem;color:var(--ink-2);font-weight:500;margin-left:4px}
 .ct__body .btn{margin-top:auto}
 @media(max-width:900px){.ct__row{grid-auto-columns:62%}}
+.calc--plazo-fijo [data-plazo]{opacity:.45;cursor:not-allowed}
+.ct__cuota{margin:6px 0 0;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.ct__cuota strong{font-size:1.3rem;color:var(--brand-dark)}
+.ct__cuota small{color:var(--ink-2);font-size:.8rem}
+.ct__price{font-size:.9rem;font-weight:500;color:var(--ink-2);margin:2px 0 12px}
+#creditienda .calc__note{margin-top:4px}

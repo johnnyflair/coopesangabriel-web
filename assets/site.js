@@ -161,30 +161,37 @@
     el.style.setProperty("--pct", pct + "%");
   }
   $$("[data-calc]").forEach(box => {
-    const cc = C.credicash;
+    const cc = C.credicash, T = cc.tabla;
     const m = $("[data-monto]", box), p = $("[data-plazo]", box);
-    m.min = cc.montoMinimo; m.max = cc.montoMaximo; m.step = 10000;
-    m.value = Math.min(Math.max(400000, cc.montoMinimo), cc.montoMaximo);
-    p.min = cc.plazoMinimo; p.max = cc.plazoMaximo; p.step = cc.pasoPlazo;
-    p.value = Math.min(Math.max(24, cc.plazoMinimo), cc.plazoMaximo);
-    $$("[data-min]", box).forEach(e => e.textContent = colones(cc.montoMinimo));
-    $$("[data-max]", box).forEach(e => e.textContent = colones(cc.montoMaximo));
+    m.min = 0; m.max = T.length - 1; m.step = 1;
+    m.value = T.findIndex(x => x.libre === 400000);
+    p.min = cc.plazoMinimo; p.max = cc.plazoMaximo; p.step = 6;
+    p.value = 24;
+    $$("[data-min]", box).forEach(e => e.textContent = colones(T[0].libre));
+    $$("[data-max]", box).forEach(e => e.textContent = colones(T[T.length - 1].libre));
     $$("[data-pmin]", box).forEach(e => e.textContent = cc.plazoMinimo + " meses");
     $$("[data-pmax]", box).forEach(e => e.textContent = cc.plazoMaximo + " meses");
-    const out = {
-      m: $("[data-out-monto]", box), p: $("[data-out-plazo]", box), c: $("[data-out-cuota]", box)
-    };
+    const out = { m: $("[data-out-monto]", box), p: $("[data-out-plazo]", box), c: $("[data-out-cuota]", box), d: $("[data-out-detalle]", box) };
     const btn = $("[data-solicitar]", box);
     function update() {
-      const monto = +m.value, meses = +p.value, q = cuota(monto, meses, cc.tasaAnual);
-      out.m.textContent = colones(monto);
+      const fila = T[+m.value];
+      /* el plazo se ajusta a los permitidos para ese monto */
+      const pl = fila.plazos;
+      let meses = +p.value;
+      if (!pl.includes(meses)) meses = pl.reduce((a, x) => Math.abs(x - meses) < Math.abs(a - meses) ? x : a, pl[0]);
+      p.value = meses;
+      p.disabled = pl.length === 1;
+      box.classList.toggle("calc--plazo-fijo", pl.length === 1);
+      const q = cuota(fila.pagare, meses, cc.tasaAnual);
+      out.m.textContent = colones(fila.libre);
       out.p.textContent = meses + " meses";
       out.c.textContent = colones(q);
-      fill(m); fill(p);
-      const msg = `Hola, quiero solicitar CrédiCash por ${colones(monto)} a ${meses} meses.`;
+      if (out.d) out.d.textContent = `Crédito de ${colones(fila.pagare)} (incluye ${cc.comision}% de formalización). Plazos para este monto: ${pl.join(", ")} meses.`;
+      fill(m); p.disabled ? p.style.setProperty("--pct", "0%") : fill(p);
+      const msg = `Hola, quiero solicitar CrédiCash para recibir ${colones(fila.libre)} a ${meses} meses.`;
       btn.href = waLink(msg);
-      $$("[data-sync-monto]").forEach(e => e.textContent = colones(monto));
-      $$("[data-mobile-cta]").forEach(a => { a.href = waLink(msg); const s = $("[data-mobile-monto]", a); if (s) s.textContent = colones(monto); });
+      $$("[data-sync-monto]").forEach(e => e.textContent = colones(fila.libre));
+      $$("[data-mobile-cta]").forEach(a => { a.href = waLink(msg); const s = $("[data-mobile-monto]", a); if (s) s.textContent = colones(fila.libre); });
     }
     m.addEventListener("input", update); p.addEventListener("input", update);
     update();
@@ -221,7 +228,7 @@
   });
 
   /* ---------- Planes: tarjetas ---------- */
-  const precioTxt = p => p ? `<span class="plan-card__from">desde</span> <strong>${colones(p)}</strong> <span class="plan-card__from">/mes</span>` : `<strong class="plan-card__tbd">Cotizalo por WhatsApp</strong>`;
+  const precioTxt = (p, fijo) => p ? `${fijo ? "" : `<span class="plan-card__from">desde</span> `}<strong>${colones(p)}</strong> <span class="plan-card__from">/mes</span>` : `<strong class="plan-card__tbd">Cotizalo por WhatsApp</strong>`;
   $$("[data-planes-cards]").forEach(box => {
     box.innerHTML = C.planes.map(x => `
       <article class="plan-card plan-card--${x.color}" id="${x.id}">
@@ -230,7 +237,7 @@
         <p class="plan-card__sum">${x.resumen}</p>
         <ul class="plan-card__list">${x.beneficios.map(b => `<li>${icon("check", "icon--sm")}<span>${b}</span></li>`).join("")}</ul>
         <div class="plan-card__foot">
-          <p class="plan-card__price">${precioTxt(x.precio)}</p>
+          <p class="plan-card__price">${precioTxt(x.precio, x.precioFijo)}</p>
           <a class="btn btn--primary btn--block" href="${waLink("Hola, quiero información de " + x.nombre + ".")}" target="_blank" rel="noopener">Quiero este plan</a>
           <details class="plan-card__details"><summary>Ver detalle</summary>
             <dl><dt>Qué cubre</dt><dd>${x.cubre}</dd><dt>Costo</dt><dd>${x.costo}</dd><dt>Forma de pago</dt><dd>${x.pago}</dd></dl>
@@ -258,7 +265,7 @@
         <div class="arm__tile${sel.has(x.id) ? " is-on" : ""}" role="listitem button" tabindex="0" data-id="${x.id}" aria-pressed="${sel.has(x.id)}">
           <span class="plan-card__ic ic-${x.color}">${icon(x.icono || "heart", "icon--sm")}</span>
           <span class="arm__name"><strong>${x.nombre}</strong><span>${x.resumen}</span></span>
-          <span class="arm__price">${x.precio ? "desde " + colones(x.precio) : "Por cotizar"}</span>
+          <span class="arm__price">${x.precio ? (x.precioFijo ? "" : "desde ") + colones(x.precio) + "/mes" : "Por cotizar"}</span>
           <span class="arm__add">${icon(sel.has(x.id) ? "check" : "plus", "icon--sm")}</span>
         </div>`).join("") + (sel.size && libres.length <= 2 ? `<p class="arm__hint">Te ${libres.length === 1 ? "falta 1 servicio" : "faltan 2 servicios"} para la protección completa.</p>` : "");
       const L = C.planes.filter(x => sel.has(x.id));
@@ -269,7 +276,7 @@
       empty.hidden = !!L.length; sum.hidden = !L.length;
       const conPrecio = L.filter(x => x.precio), sinPrecio = L.length - conPrecio.length;
       total.textContent = conPrecio.length ? colones(conPrecio.reduce((a, x) => a + x.precio, 0)) + (sinPrecio ? " + cotización" : "") : "Te lo cotizamos";
-      note.textContent = sinPrecio ? "Los servicios sin precio te los cotizamos por WhatsApp." : "Precio desde. Se rebaja de tu planilla cada mes.";
+      note.textContent = sinPrecio ? "Los servicios sin precio te los cotizamos por WhatsApp." : "Se rebaja de tu planilla cada mes.";
       cta.href = waLink("Hola, quiero estos servicios: " + L.map(x => x.nombre).join(", ") + ".");
     };
     tiles.addEventListener("keydown", e => { const t = e.target.closest(".arm__tile"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(t.dataset.id); $(`[data-id="${t.dataset.id}"]`, tiles)?.focus(); } });
@@ -374,6 +381,7 @@
   });
 
   /* ---------- CrédiTienda: vitrina ---------- */
+  const CT = C.creditiendaCredito;
   $$("[data-creditienda]").forEach(box => {
     box.innerHTML = (C.creditienda || []).map(x => `
       <article class="ct__card">
@@ -384,7 +392,8 @@
         <div class="ct__body">
           <h4><a href="${x.url}" target="_blank" rel="noopener">${x.nombre}</a></h4>
           <p class="ct__det">${x.detalle}</p>
-          <p class="ct__price">${colones(x.precio)}${x.antes ? ` <s>${colones(x.antes)}</s>` : ""}</p>
+          <p class="ct__cuota"><small>${CT.plazoVitrina} cuotas de</small> <strong>${colones(cuota(x.precio * (1 + CT.comision / 100), CT.plazoVitrina, CT.tasaAnual))}</strong><small>/mes*</small></p>
+          <p class="ct__price">Precio ${colones(x.precio)}${x.antes ? ` <s>${colones(x.antes)}</s>` : ""}</p>
           <a class="btn btn--accent btn--block btn--sm" href="${waLink("Hola, quiero comprar con CrédiTienda: " + x.nombre.replace(/"/g, "''") + " (" + x.detalle + ").")}" target="_blank" rel="noopener">Lo quiero</a>
         </div>
       </article>`).join("");

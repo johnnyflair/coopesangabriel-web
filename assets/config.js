@@ -38,20 +38,45 @@ window.CSG = {
     youtube: "https://www.youtube.com/@coopesangabrielrl9205"
   },
 
-  credicash: {
-    montoMinimo: 50000,     // PENDIENTE: confirmar
-    montoMaximo: 690000,    // Confirmado
-    plazoMinimo: 6,         // PENDIENTE: meses
-    plazoMaximo: 36,        // PENDIENTE: meses
-    pasoPlazo: 6,
-    tasaAnual: 24,          // PENDIENTE: tasa anual real (%). Se usa para calcular la cuota.
-    mostrarTasa: false,     // Cambiar a true cuando la tasa esté confirmada
-    desembolso: "menos de 48 horas",
+  credicash: {               // Fuente: Productos CSG (8 dic 2026)
+    montoMinimo: 150000,      // lo que recibe el cliente (monto libre)
+    montoMaximo: 690000,      // monto máximo del crédito (pagaré)
+    plazoMinimo: 24,
+    plazoMaximo: 36,
+    /* Tabla oficial: recibís (libre) → crédito (pagaré) → plazos permitidos */
+    tabla: [
+      { libre: 150000, pagare: 163500, plazos: [24] },
+      { libre: 200000, pagare: 217500, plazos: [24] },
+      { libre: 250000, pagare: 271500, plazos: [24] },
+      { libre: 300000, pagare: 325500, plazos: [24, 30] },
+      { libre: 350000, pagare: 379500, plazos: [24, 30] },
+      { libre: 400000, pagare: 433500, plazos: [24, 30] },
+      { libre: 450000, pagare: 487500, plazos: [24, 30, 36] },
+      { libre: 500000, pagare: 541500, plazos: [24, 30, 36] },
+      { libre: 550000, pagare: 595500, plazos: [24, 30, 36] },
+      { libre: 600000, pagare: 649500, plazos: [24, 30, 36] },
+      { libre: 637500, pagare: 690000, plazos: [24, 30, 36] }
+    ],
+    comision: 8,              // % de formalización, se rebaja del depósito
+    tasaAnual: 42,            // Solo para calcular. No se publica salvo que el cliente pregunte.
+    mostrarTasa: false,
+    desembolso: "24 a 48 horas hábiles después de firmar",
     requisitos: [           // PENDIENTE: confirmar lista
       "Ser funcionario público con nombramiento vigente",
       "Cédula de identidad vigente",
       "Orden patronal o última colilla de pago"
     ]
+  },
+
+  /* CrédiTienda: solo financiamiento (no vende de contado) */
+  creditiendaCredito: {
+    minimo: 50000,
+    plazos: [3, 6, 9, 12, 18, 24, 30, 36],   // según el monto de compra
+    plazoVitrina: 12,         // plazo con el que se muestra la cuota en la vitrina
+    comision: 8,              // % de formalización, se suma al pagaré
+    tasaAnual: 38,            // Solo para calcular. No se publica.
+    entrega: "en sucursal, por encomienda o por Correos de Costa Rica",
+    comercios: "Gollo, Extreme Tech y Muebles Terrasol"
   },
 
   creditienda: [            // Artículos reales de la tienda (precios del 8 dic 2026). Revisar precios cada mes.
@@ -65,17 +90,18 @@ window.CSG = {
       url: "https://tienditacsg.com/producto/nintendo-switch-2-us/" }
   ],
 
-  planes: [                 // Datos del sitio actual (dic 2026). PENDIENTE: detalle y precio de Cuidarte Más y Asistencia
+  planes: [                 // Fuente: Productos CSG (8 dic 2026). Asistencias médicas y Seguros: "por definir".
     {
       id: "funerario",
       nombre: "Planes funerarios",
       icono: "flower",
       color: "orange",
-      resumen: "Plan 9 + 2 con beneficio de villas.",
-      beneficios: ["Hasta 9 personas y 2 mascotas", "De frontera a frontera, con cremación", "Capillas en sedes y portátiles", "Beneficio de villas vacacionales"],
-      precio: 6000,            // "desde" ₡6.000 al mes
-      cubre: "Plan 9 + 2: hasta 9 personas y 2 mascotas, cobertura de frontera a frontera, cremación para personas y mascotas, capillas en sedes y portátiles, y beneficio de villas vacacionales.",
-      costo: "Desde ₡6.000 al mes",
+      resumen: "Plan 9 + 2 Villas, con Polini.",
+      beneficios: ["Titular + 8 beneficiarios + 2 mascotas", "Sin límite de edad, de frontera a frontera", "50% de descuento en una cremación básica adicional", "Regalía en villas de Playa Avellanas, Guanacaste"],
+      precio: 6000,
+      precioFijo: true,        // ₡6.000 al mes (no es "desde")
+      cubre: "Plan 9 + 2 Villas de Polini x CSG: cubre al titular y a 8 beneficiarios (cualquier persona, reemplazables) más 2 mascotas, sin límite de edad y de frontera a frontera. Incluye 50% de descuento en una cremación básica adicional y una regalía en el complejo de villas de Playa Avellanas, Guanacaste (4 personas, 2 días y 1 noche).",
+      costo: "₡6.000 al mes",
       pago: "Rebajo de planilla"
     },
     {
@@ -104,13 +130,13 @@ window.CSG = {
     },
     {
       id: "asistencia",
-      nombre: "Asistencias",
+      nombre: "Asistencias médicas",
       icono: "lifebuoy",
       color: "green",
-      resumen: "Ayuda cuando la necesitás.",
-      beneficios: ["Asistencia en el hogar"],
+      resumen: "Atención médica cuando la necesitás.",
+      beneficios: ["Te damos el detalle por WhatsApp"],
       precio: null,
-      cubre: "Asistencia en el hogar",
+      cubre: "Producto en definición. Te damos el detalle por WhatsApp.",
       costo: "Te lo confirmamos por WhatsApp",
       pago: "Rebajo de planilla"
     }
@@ -120,7 +146,8 @@ window.CSG = {
     { p: "¿Qué instituciones califican para CrédiCash?", r: "CrédiCash es para funcionarios públicos con pago por rebajo de planilla. Escribinos y te confirmamos si tu institución tiene convenio." },
     { p: "¿Tengo que afiliarme a la Coope?", r: "No. CrédiCash no requiere afiliación ni aporte de capital." },
     { p: "¿Necesito fiador o prima?", r: "No. CrédiCash es sin fiador y sin prima." },
-    { p: "¿Puedo cancelar el crédito antes?", r: "Sí. No cobramos penalización por pago anticipado." },
-    { p: "¿Cuánto dura el trámite?", r: "El trámite es 100% digital y el desembolso se realiza en menos de 48 horas una vez aprobado." }
+    { p: "¿Puedo cancelar el crédito antes?", r: "Sí. Podés hacer abonos extraordinarios o cancelar el saldo en cualquier momento, sin penalización." },
+    { p: "¿Cuánto dura el trámite?", r: "El trámite es 100% en línea, con firma electrónica y validación biométrica. El dinero se deposita de 24 a 48 horas hábiles después de recibir los documentos firmados." },
+    { p: "¿Cuándo empiezo a pagar?", r: "Las cuotas se rebajan de tu planilla a partir del mes siguiente. Las dos primeras incluyen los intereses desde el día de la formalización hasta el cierre de planilla." }
   ]
 };
