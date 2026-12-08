@@ -99,6 +99,11 @@
     });
   }
 
+  /* En páginas internas, los enlaces de sección apuntan al inicio */
+  const enInicio = !document.body.hasAttribute("data-page");
+  const fixLinks = root => { if (!enInicio && root) $$('a[href^="#"]', root).forEach(a => a.setAttribute("href", "/" + a.getAttribute("href"))); };
+  fixLinks(header);
+
   /* ---------- Footer ---------- */
   const footer = $("#site-footer");
   if (footer) {
@@ -113,7 +118,7 @@
             <p style="margin-top:14px">Crédito, protección y compras para funcionarios públicos desde ${C.fundacion}. Afiliada a FECOSER.</p>
           </div>
           <div><h3>Servicios</h3><ul>
-            <li><a href="#credicash">CrédiCash</a></li>
+            <li><a href="/credicash">CrédiCash</a></li>
             <li><a href="#proteccion">Planes de protección</a></li>
             <li><a href="#tiendita">Tiendita CSG</a></li>
             <li><a href="${C.enlaces.estadoCuenta}" target="_blank" rel="noopener">Estado de cuenta</a></li>
@@ -138,6 +143,8 @@
         </div>
       </div>`;
   }
+
+  fixLinks(footer);
 
   /* ---------- Calculadora CrédiCash ---------- */
   function cuota(monto, meses, tasaAnual) {

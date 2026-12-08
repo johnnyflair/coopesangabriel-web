@@ -18,8 +18,8 @@ const DIST = path.join(ROOT, "dist");
 const SITE = "https://coopesangabriel.com/";
 
 const COPY = ["assets", "robots.txt", "sitemap.xml", "llms.txt",
-  "credicash.html", "contacto.html", "nosotros.html", "proteccion.html"];
-const PRERENDER = ["index.html"];
+  "contacto.html", "nosotros.html", "proteccion.html"];
+const PRERENDER = ["index.html", "credicash.html"];
 
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
@@ -31,7 +31,7 @@ for (const f of COPY) {
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 for (const page of PRERENDER) {
-  const dom = new JSDOM(read(page), { url: SITE, runScripts: "outside-only", pretendToBeVisual: true });
+  const dom = new JSDOM(read(page), { url: SITE + (page === "index.html" ? "" : page.replace(/\.html$/, "")), runScripts: "outside-only", pretendToBeVisual: true });
   const w = dom.window;
   // APIs que jsdom no trae
   w.matchMedia = w.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
