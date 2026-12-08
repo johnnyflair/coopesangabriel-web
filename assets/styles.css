@@ -550,3 +550,7 @@ section[id],#preguntas,#nosotros,.plan-card[id]{scroll-margin-top:84px}
 @media(max-width:900px){.arm__done{min-height:200px}}
 .arm__tiles:has(.arm__done){align-content:stretch}
 .arm__hint{margin:4px 2px 0;color:var(--csg-yellow);font-weight:600;font-size:.9rem}
+[data-armador]{position:relative}
+.arm__ghost--demo{z-index:5;box-shadow:0 14px 30px rgba(0,0,0,.25);border-color:var(--csg-yellow)}
+.arm__mano{position:absolute;right:18%;bottom:-14px;width:34px;height:34px;border-radius:50%;background:var(--csg-yellow);color:#3a2700;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.arm__mano .icon{width:20px;height:20px}

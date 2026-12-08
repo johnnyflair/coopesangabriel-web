@@ -307,6 +307,43 @@
     tiles.addEventListener("pointerup", end);
     tiles.addEventListener("pointercancel", () => { if (drag?.ghost) drag.ghost.remove(); drag = null; zone.classList.remove("is-over"); draw(); });
     draw();
+
+    /* Guiño: al llegar a la sección, una manito muestra cómo arrastrar (una vez, sin molestar) */
+    let demoHecha = false, demoParar = false;
+    const pararDemo = () => { demoParar = true; };
+    box.addEventListener("pointerdown", pararDemo, { once: true });
+    box.addEventListener("keydown", pararDemo, { once: true });
+    const demo = async () => {
+      if (demoHecha || sel.size || matchMedia("(prefers-reduced-motion: reduce)").matches || !box.animate) return;
+      demoHecha = true;
+      const espera = ms => new Promise(r => setTimeout(r, ms));
+      for (let vuelta = 0; vuelta < 2 && !demoParar && !sel.size; vuelta++) {
+        const t = $(".arm__tile", tiles); if (!t) return;
+        const a = t.getBoundingClientRect(), z = zone.getBoundingClientRect(), b = box.getBoundingClientRect();
+        const ghost = t.cloneNode(true);
+        ghost.classList.add("arm__ghost", "arm__ghost--demo"); ghost.removeAttribute("tabindex"); ghost.setAttribute("aria-hidden", "true");
+        ghost.style.cssText = `position:absolute;left:${a.left - b.left}px;top:${a.top - b.top}px;width:${a.width}px;transform:none`;
+        const mano = document.createElement("span");
+        mano.className = "arm__mano"; mano.setAttribute("aria-hidden", "true"); mano.innerHTML = icon("hand");
+        ghost.appendChild(mano); box.appendChild(ghost);
+        const dx = z.left + z.width / 2 - (a.left + a.width / 2), dy = z.top + Math.min(70, z.height / 3) - (a.top + a.height / 2);
+        t.classList.add("is-dragging");
+        const anim = ghost.animate([
+          { transform: "translate(0,0) scale(1)", opacity: 0 },
+          { transform: "translate(0,0) scale(1.03) rotate(-2deg)", opacity: 1, offset: .15 },
+          { transform: `translate(${dx}px,${dy}px) scale(.96) rotate(-2deg)`, opacity: 1, offset: .7 },
+          { transform: `translate(${dx}px,${dy}px) scale(.9)`, opacity: 0 }
+        ], { duration: 1900, easing: "cubic-bezier(.45,.05,.3,1)" });
+        setTimeout(() => zone.classList.add("is-over"), 1000);
+        await anim.finished.catch(() => {});
+        ghost.remove(); t.classList.remove("is-dragging"); zone.classList.remove("is-over");
+        await espera(700);
+      }
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); setTimeout(demo, 500); } }), { threshold: .6 });
+      io.observe(box);
+    }
   });
 
   /* ---------- FAQ ---------- */
