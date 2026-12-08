@@ -6,6 +6,8 @@
   /* ---------- Íconos (SVG en línea, sin dependencias) ---------- */
   const P = {
     check: '<path d="M5 12l5 5L20 7"/>',
+    hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.3 15.6a1.5 1.5 0 0 1 2.4-1.8L8 15.5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
     lifebuoy: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M15 9l3.4-3.4M9 15l-3.4 3.4M9 9L5.6 5.6M15 15l3.4 3.4"/>',
     cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>',
     heart: '<path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6z"/>',
@@ -234,6 +236,69 @@
           </details>
         </div>
       </article>`).join("");
+  });
+
+  /* ---------- Armá tu protección: arrastrar o tocar ---------- */
+  $$("[data-armador]").forEach(box => {
+    const tiles = $("[data-arm-tiles]", box), zone = $("[data-arm-zone]", box), chips = $("[data-arm-chips]", box);
+    const empty = $("[data-arm-empty]", box), sum = $("[data-arm-sum]", box);
+    const total = $("[data-arm-total]", box), note = $("[data-arm-note]", box), cta = $("[data-arm-cta]", box);
+    const sel = new Set();
+    const toggle = (id, on) => { (on ?? !sel.has(id)) ? sel.add(id) : sel.delete(id); draw(); };
+    const draw = () => {
+      tiles.innerHTML = C.planes.map(x => `
+        <div class="arm__tile${sel.has(x.id) ? " is-on" : ""}" role="listitem button" tabindex="0" data-id="${x.id}" aria-pressed="${sel.has(x.id)}">
+          <span class="plan-card__ic ic-${x.color}">${icon(x.icono || "heart", "icon--sm")}</span>
+          <span class="arm__name"><strong>${x.nombre}</strong><span>${x.resumen}</span></span>
+          <span class="arm__price">${x.precio ? "desde " + colones(x.precio) : "Por cotizar"}</span>
+          <span class="arm__add">${icon(sel.has(x.id) ? "check" : "plus", "icon--sm")}</span>
+        </div>`).join("");
+      const L = C.planes.filter(x => sel.has(x.id));
+      chips.innerHTML = L.map(x => `
+        <div class="arm__chip"><span class="plan-card__ic ic-${x.color}">${icon(x.icono || "heart", "icon--sm")}</span>
+          <span>${x.nombre}</span><span class="arm__chip-p">${x.precio ? colones(x.precio) : "—"}</span>
+          <button type="button" data-rm="${x.id}" aria-label="Quitar ${x.nombre}">${icon("x", "icon--sm")}</button></div>`).join("");
+      empty.hidden = !!L.length; sum.hidden = !L.length;
+      const conPrecio = L.filter(x => x.precio), sinPrecio = L.length - conPrecio.length;
+      total.textContent = conPrecio.length ? colones(conPrecio.reduce((a, x) => a + x.precio, 0)) + (sinPrecio ? " + cotización" : "") : "Te lo cotizamos";
+      note.textContent = sinPrecio ? "Los servicios sin precio te los cotizamos por WhatsApp." : "Precio desde. Se rebaja de tu planilla cada mes.";
+      cta.href = waLink("Hola, quiero estos servicios: " + L.map(x => x.nombre).join(", ") + ".");
+    };
+    tiles.addEventListener("keydown", e => { const t = e.target.closest(".arm__tile"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(t.dataset.id); $(`[data-id="${t.dataset.id}"]`, tiles)?.focus(); } });
+    chips.addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b) toggle(b.dataset.rm, false); });
+    /* Arrastre con mouse o dedo (pointer events); si no se mueve, cuenta como toque */
+    let drag = null;
+    tiles.addEventListener("pointerdown", e => {
+      const t = e.target.closest(".arm__tile"); if (!t || e.button > 0) return;
+      drag = { t, id: t.dataset.id, x: e.clientX, y: e.clientY, ghost: null };
+      t.setPointerCapture(e.pointerId);
+    });
+    tiles.addEventListener("pointermove", e => {
+      if (!drag) return;
+      if (!drag.ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) {
+        const r = drag.t.getBoundingClientRect();
+        drag.ghost = drag.t.cloneNode(true); drag.ghost.classList.add("arm__ghost");
+        drag.ghost.style.width = r.width + "px"; drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
+        document.body.appendChild(drag.ghost); drag.t.classList.add("is-dragging");
+      }
+      if (drag.ghost) {
+        e.preventDefault();
+        drag.ghost.style.transform = `translate(${e.clientX - drag.dx}px,${e.clientY - drag.dy}px) rotate(-2deg)`;
+        const z = zone.getBoundingClientRect();
+        zone.classList.toggle("is-over", e.clientX > z.left && e.clientX < z.right && e.clientY > z.top && e.clientY < z.bottom);
+      }
+    });
+    const end = e => {
+      if (!drag) return;
+      const d = drag; drag = null;
+      if (!d.ghost) { toggle(d.id); return; }
+      d.ghost.remove(); d.t.classList.remove("is-dragging");
+      if (zone.classList.contains("is-over")) toggle(d.id, true);
+      zone.classList.remove("is-over");
+    };
+    tiles.addEventListener("pointerup", end);
+    tiles.addEventListener("pointercancel", () => { if (drag?.ghost) drag.ghost.remove(); drag = null; zone.classList.remove("is-over"); draw(); });
+    draw();
   });
 
   /* ---------- FAQ ---------- */

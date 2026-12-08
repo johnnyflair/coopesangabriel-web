@@ -489,3 +489,37 @@ section[id],#preguntas,#nosotros,.plan-card[id]{scroll-margin-top:84px}
 @media(min-width:701px){.contact-row--full{flex-wrap:wrap;row-gap:4px}.contact-row--full > a{flex-basis:100%;margin-left:46px;text-align:left;font-size:.95rem}}
 @media(min-width:701px){.contact-list .contact-row:nth-last-child(2):nth-child(odd){border-bottom:1px solid var(--line)}}
 .brand-chip strong,.brand-chip__tag{display:block;line-height:1.25}.brand-chip__sep{display:none}@media (min-width:900px){.brand-chip__tag{white-space:nowrap}}
+
+/* Armá tu protección (arrastrar o tocar) */
+.arm__tiles{display:grid;gap:10px;align-content:start}
+.arm__tile{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:12px;padding:12px 14px;cursor:grab;border:2px solid transparent;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:border-color .15s,opacity .15s}
+.arm__tile:hover{border-color:#cfe5d6}.arm__tile:focus-visible{outline:3px solid var(--csg-yellow);outline-offset:2px}
+.arm__tile.is-on{border-color:var(--csg-yellow)}
+.arm__tile.is-dragging{opacity:.35}
+.arm__tile .plan-card__ic,.arm__chip .plan-card__ic{width:34px;height:34px;border-radius:9px}
+.arm__name{flex:1;display:flex;flex-direction:column;min-width:0}
+.arm__name span{font-size:.85rem;color:var(--ink-2)}
+.arm__price{font-weight:600;white-space:nowrap;font-size:.92rem}
+.arm__add{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);color:var(--brand-dark);flex:none}
+.arm__tile.is-on .arm__add{background:var(--brand-dark);color:#fff}
+.arm__ghost{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;box-shadow:0 14px 30px rgba(0,0,0,.25);border-color:var(--csg-yellow)}
+.arm__zone{border:2px dashed rgba(255,255,255,.45);border-radius:14px;padding:14px;min-height:260px;display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.06);transition:background .15s,border-color .15s}
+.arm__zone.is-over{background:rgba(255,255,255,.16);border-color:var(--csg-yellow)}
+.arm__empty{margin:auto;text-align:center;color:#c9ead3;display:flex;flex-direction:column;align-items:center;gap:4px}
+.arm__empty .icon{width:34px;height:34px;margin-bottom:4px}
+.arm__empty small{opacity:.85}
+.arm__chips{display:grid;gap:8px}
+.arm__chip{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:10px;padding:8px 10px;font-weight:600;font-size:.92rem;animation:armPop .2s ease-out}
+.arm__chip-p{margin-left:auto;color:var(--ink-2);font-weight:500}
+.arm__chip button{border:0;background:none;color:var(--ink-2);cursor:pointer;padding:4px;display:grid;place-items:center}
+@keyframes armPop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.arm__sum{margin-top:auto;background:#fff;color:var(--ink);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.arm__sum > span{color:var(--ink-2);font-size:.9rem}
+.arm__sum strong{font-size:1.6rem;line-height:1.2}
+.arm__sum small{color:var(--ink-2);margin-bottom:8px}
+@media(max-width:900px){.arm__zone{min-height:150px}}
+@media (prefers-reduced-motion:reduce){.arm__chip{animation:none}}
+[data-armador] .builder__grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}@media(max-width:900px){[data-armador] .builder__grid{grid-template-columns:1fr}}
+.arm__empty[hidden],.arm__sum[hidden]{display:none}
+@media(max-width:600px){.arm__name span{display:none}.arm__tile{padding:10px 12px;gap:10px}.arm__price{font-size:.85rem}}
+@media(hover:none){.arm__empty strong::after{content:" o tocalos"}.arm__empty small{display:none}}
