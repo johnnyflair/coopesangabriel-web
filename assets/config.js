@@ -61,10 +61,11 @@ window.CSG = {
     tasaAnual: 42,            // Solo para calcular. No se publica salvo que el cliente pregunte.
     mostrarTasa: false,
     desembolso: "24 a 48 horas hábiles después de firmar",
-    requisitos: [           // PENDIENTE: confirmar lista
-      "Ser funcionario público con nombramiento vigente",
+    requisitos: [           // Confirmado por la Coope (Silvia Poveda, 8 dic 2026)
+      "Ser funcionario público o pensionado",
       "Cédula de identidad vigente",
-      "Orden patronal o última colilla de pago"
+      "Constancia salarial",
+      "Colillas de pago del último mes"
     ]
   },
 
