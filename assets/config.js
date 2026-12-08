@@ -17,7 +17,7 @@ window.CSG = {
     telefono: "4001-2656",                 // Fijo, del sitio actual
     correo: "info@coopesangabriel.com",
     movil: "",                              // Vacío: el móvil oficial es el mismo WhatsApp
-    direccion: "Zapote, San José: 150 m oeste del Registro Nacional, Centro Comercial Plaza del Castillo, 2.º piso, local 30",
+    direccion: "Zapote, San José: 150 m oeste del Registro Nacional, Centro Comercial Plaza del Castillo, 2.º piso, local 31",
     horario: "Lunes a viernes, 8:00 a.m. a 5:00 p.m.",
     mapaUrl: "https://waze.com/ul/hd1u0rmgt2"           // Waze, del sitio actual
   },
