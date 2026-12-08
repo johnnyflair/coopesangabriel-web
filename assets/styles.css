@@ -585,3 +585,11 @@ section[id],#preguntas,#nosotros,.plan-card[id]{scroll-margin-top:84px}
 .ct__cuota small{color:var(--ink-2);font-size:.8rem}
 .ct__price{font-size:.9rem;font-weight:500;color:var(--ink-2);margin:2px 0 12px}
 #creditienda .calc__note{margin-top:4px}
+/* Celular con barra fija: los botones no flotan sobre el contenido.
+   WhatsApp ya está en la barra; el asistente se acomoda dentro de ella, a la derecha. */
+@media(max-width:900px){
+  body.has-mobile-cta .fab--wa{display:none}
+  body.has-mobile-cta .mobile-cta{padding-right:76px}
+  body.has-mobile-cta .fabs{right:16px;bottom:calc(10px + env(safe-area-inset-bottom));gap:0}
+  body.has-mobile-cta .fab--bot{width:52px;height:52px;box-shadow:none}
+}
