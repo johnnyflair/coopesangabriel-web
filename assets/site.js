@@ -23,6 +23,7 @@
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     pin: '<path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    nav: '<path d="M12 3l7 18-7-4-7 4 7-18z"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     chat: '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>',
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -421,9 +422,11 @@
   /* ---------- Contacto ---------- */
   $$("[data-contacto]").forEach(box => {
     const k = C.contacto;
-    const row = (ic, t, v, href) => {
-      const val = v ? (href ? `<a href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${v}</a>` : `<span>${v}</span>`) : '<span class="contact-row__tbd">Por confirmar</span>';
-      return `<li class="contact-row${v && v.length > 24 ? " contact-row--long" : ""}${v && v.length > 60 ? " contact-row--full" : ""}"><span class="contact-row__ic">${icon(ic, "icon--sm")}</span><span class="contact-row__t">${t}</span>${val}</li>`;
+    const row = (ic, t, v, href, extra = "") => {
+      const val = !v ? '<span class="contact-row__tbd">Por confirmar</span>'
+        : href ? `<a class="contact-row__v" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${v}</a>`
+        : `<span class="contact-row__v contact-row__v--txt">${v}</span>`;
+      return `<li class="contact-row"><span class="contact-row__ic">${icon(ic, "icon--sm")}</span><div class="contact-row__b"><span class="contact-row__t">${t}</span>${val}${extra}</div></li>`;
     };
     box.className = "contact-list";
     box.innerHTML = [
@@ -432,8 +435,13 @@
       k.movil ? row("phone", "Móvil", k.movil, "tel:+506" + k.movil.replace(/\D/g, "")) : "",
       row("mail", "Correo", k.correo, k.correo ? "mailto:" + k.correo : ""),
       row("clock", "Horario", k.horario),
-      row("pin", "Oficina", k.direccion ? k.direccion + " · Abrir en Waze" : "", k.mapaUrl)
+      row("pin", "Oficina", k.oficina || k.direccion, "", k.referencia ? `<span class="contact-row__ref">${k.referencia}</span>` : "")
     ].join("");
+    const maps = [k.mapaUrl && `<a class="contact-map" href="${k.mapaUrl}" target="_blank" rel="noopener">${icon("nav")} Waze</a>`,
+                  k.googleMapsUrl && `<a class="contact-map" href="${k.googleMapsUrl}" target="_blank" rel="noopener">${icon("pin")} Google Maps</a>`].filter(Boolean);
+    let mbox = box.nextElementSibling;
+    if (!mbox || !mbox.classList.contains("contact-maps")) { mbox = document.createElement("div"); mbox.className = "contact-maps"; box.after(mbox); }
+    mbox.innerHTML = maps.join("");
   });
 
   /* Fotos de los pasos: se muestran solo si el archivo existe */

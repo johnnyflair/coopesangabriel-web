@@ -393,16 +393,6 @@ section[id],#preguntas,#nosotros,.plan-card[id]{scroll-margin-top:84px}
 @media(max-width:800px){.req-box{grid-template-columns:1fr}}
 
 /* Contacto compacto */
-.contact-list{list-style:none;margin:20px 0 0;padding:6px 18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
-.contact-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);min-width:0}
-.contact-row:nth-last-child(-n+1){border-bottom:0}
-@media(min-width:701px){.contact-list .contact-row:nth-last-child(2):nth-child(odd){border-bottom:0}}
-.contact-row__ic{width:34px;height:34px;border-radius:10px;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;flex:none}
-.contact-row__t{font-weight:600;min-width:78px}
-.contact-row > a,.contact-row > span:last-child{margin-left:auto;text-align:right;overflow-wrap:anywhere}
-.contact-row > a{font-weight:600}
-.contact-row__tbd{color:var(--ink-3);font-size:.9rem}
-@media(max-width:700px){.contact-list{grid-template-columns:1fr;padding:2px 14px}.contact-row{padding:11px 0}}
 
 /* ===== Hero con luz y protagonista (A + B), mismo movimiento ===== */
 .hero--waves{background:linear-gradient(115deg,#00853E 0%,#009245 42%,#2fae3c 78%,#8CC63F 115%)}
@@ -482,12 +472,6 @@ section[id],#preguntas,#nosotros,.plan-card[id]{scroll-margin-top:84px}
 }
 @media(prefers-reduced-motion:reduce){.fab--wa{animation:none}}
 
-@media(max-width:700px){.contact-row--long{flex-wrap:wrap;row-gap:4px}.contact-row--long > a,.contact-row--long > span:last-child{flex-basis:100%;margin-left:46px;text-align:left;font-weight:500;font-size:.92rem}}
-@media(min-width:701px){.contact-row--full{grid-column:1/-1;border-bottom:0}.contact-row--long:not(.contact-row--full) > a,.contact-row--long:not(.contact-row--full) > span:last-child{font-size:.9rem}}
-.contact-list .contact-row{border-bottom:1px solid var(--line)}
-.contact-list .contact-row:last-child{border-bottom:0}
-@media(min-width:701px){.contact-row--full{flex-wrap:wrap;row-gap:4px}.contact-row--full > a{flex-basis:100%;margin-left:46px;text-align:left;font-size:.95rem}}
-@media(min-width:701px){.contact-list .contact-row:nth-last-child(2):nth-child(odd){border-bottom:1px solid var(--line)}}
 .brand-chip strong,.brand-chip__tag{display:block;line-height:1.25}.brand-chip__sep{display:none}@media (min-width:900px){.brand-chip__tag{white-space:nowrap}}
 
 /* Armá tu protección (arrastrar o tocar) */
@@ -616,3 +600,20 @@ section[id],#preguntas,#nosotros,.plan-card[id]{scroll-margin-top:84px}
   .stats--ficha .stat strong{order:3;font-size:1.2rem}
   .stats-link{max-width:none}
 }
+
+/* Contacto: ficha uniforme (etiqueta arriba, dato abajo) */
+.contact-list{list-style:none;margin:20px 0 0;padding:4px 18px;background:var(--bg-2);border-radius:var(--radius-lg);display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.contact-row{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);min-width:0}
+.contact-row__ic{width:40px;height:40px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.contact-row__b{display:flex;flex-direction:column;min-width:0;padding-top:1px}
+.contact-row__t{font-size:.82rem;color:var(--ink-2)}
+.contact-row__v{font-weight:600;color:var(--brand-dark);overflow-wrap:anywhere}
+.contact-row__v--txt{color:var(--ink)}
+.contact-row__ref{font-size:.85rem;color:var(--ink-2)}
+.contact-row__tbd{color:var(--ink-3);font-size:.9rem}
+.contact-maps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;max-width:420px}
+.contact-map{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:1px solid #cfe6d6;border-radius:var(--radius-lg);font-weight:600;color:var(--brand)}
+.contact-map:hover{text-decoration:none;background:var(--brand-soft)}
+.contact-map .icon{width:18px;height:18px}
+@media(min-width:701px){.contact-list .contact-row:nth-last-child(-n+2){border-bottom:0}.contact-list .contact-row:last-child:nth-child(odd){grid-column:1/-1}.contact-list .contact-row:nth-last-child(2):nth-child(even){border-bottom:1px solid var(--line)}}
+@media(max-width:700px){.contact-list{grid-template-columns:1fr;padding:2px 14px}.contact-list .contact-row:last-child{border-bottom:0}.contact-maps{max-width:none}}
