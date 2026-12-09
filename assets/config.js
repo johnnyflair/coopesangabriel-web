@@ -60,7 +60,7 @@ window.CSG = {
     comision: 8,              // % de formalización, se rebaja del depósito
     tasaAnual: 42,            // Solo para calcular. No se publica salvo que el cliente pregunte.
     mostrarTasa: false,
-    desembolso: "24 a 48 horas hábiles después de firmar",
+    desembolso: "48 horas o menos después de firmar",
     requisitos: [           // Confirmado por la Coope (Silvia Poveda, 8 dic 2026)
       "Ser funcionario público o pensionado",
       "Cédula de identidad vigente",
@@ -148,7 +148,7 @@ window.CSG = {
     { p: "¿Tengo que afiliarme a la Coope?", r: "No. CrédiCash no requiere afiliación ni aporte de capital." },
     { p: "¿Necesito fiador o prima?", r: "No. CrédiCash es sin fiador y sin prima." },
     { p: "¿Puedo cancelar el crédito antes?", r: "Sí. Podés hacer abonos extraordinarios o cancelar el saldo en cualquier momento, sin penalización." },
-    { p: "¿Cuánto dura el trámite?", r: "El trámite es 100% en línea, con firma electrónica y validación biométrica. El dinero se deposita de 24 a 48 horas hábiles después de recibir los documentos firmados." },
+    { p: "¿Cuánto dura el trámite?", r: "El trámite es 100% en línea, con firma electrónica y validación biométrica. El dinero se deposita en 48 horas o menos después de recibir los documentos firmados." },
     { p: "¿Cuándo empiezo a pagar?", r: "Las cuotas se rebajan de tu planilla a partir del mes siguiente. Las dos primeras incluyen los intereses desde el día de la formalización hasta el cierre de planilla." }
   ]
 };
